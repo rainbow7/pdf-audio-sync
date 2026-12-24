@@ -1,0 +1,10 @@
+.venv/
+.DS_Store
+__pycache__/
+*.pyc
+tools/_tmp_*
+/models/
+# 忽略版权书籍素材（原书 PDF 和 MP3）
+Resources/
+# 忽略内部交接文档
+childworld_pdf_sync_handoff.md

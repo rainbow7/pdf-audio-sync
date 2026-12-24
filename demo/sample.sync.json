@@ -1,0 +1,2862 @@
+{
+  "sync": {
+    "version": 2,
+    "type": "word",
+    "pages": [
+      {
+        "index": 5,
+        "startMs": 41640,
+        "endMs": 80520,
+        "sentences": [
+          {
+            "startMs": 41640,
+            "endMs": 42400,
+            "text": "“Help!",
+            "words": [
+              {
+                "word": "“Help!",
+                "startMs": 41640,
+                "endMs": 42400
+              }
+            ]
+          },
+          {
+            "startMs": 42400,
+            "endMs": 43640,
+            "text": "A monster!”",
+            "words": [
+              {
+                "word": "A",
+                "startMs": 42400,
+                "endMs": 43160
+              },
+              {
+                "word": "monster!”",
+                "startMs": 43160,
+                "endMs": 43640
+              }
+            ]
+          },
+          {
+            "startMs": 44100,
+            "endMs": 44820,
+            "text": "said Annie.",
+            "words": [
+              {
+                "word": "said",
+                "startMs": 44100,
+                "endMs": 44480
+              },
+              {
+                "word": "Annie.",
+                "startMs": 44480,
+                "endMs": 44820
+              }
+            ]
+          },
+          {
+            "startMs": 45480,
+            "endMs": 47620,
+            "text": "“Yeah, sure,” said Jack.",
+            "words": [
+              {
+                "word": "“Yeah,",
+                "startMs": 45480,
+                "endMs": 45920
+              },
+              {
+                "word": "sure,”",
+                "startMs": 46240,
+                "endMs": 46660
+              },
+              {
+                "word": "said",
+                "startMs": 46940,
+                "endMs": 47420
+              },
+              {
+                "word": "Jack.",
+                "startMs": 47420,
+                "endMs": 47620
+              }
+            ]
+          },
+          {
+            "startMs": 48260,
+            "endMs": 50840,
+            "text": "“A real monster in Frog Creek, Pennsylvania.”",
+            "words": [
+              {
+                "word": "“A",
+                "startMs": 48260,
+                "endMs": 48300
+              },
+              {
+                "word": "real",
+                "startMs": 48300,
+                "endMs": 48460
+              },
+              {
+                "word": "monster",
+                "startMs": 48460,
+                "endMs": 49020
+              },
+              {
+                "word": "in",
+                "startMs": 49020,
+                "endMs": 49580
+              },
+              {
+                "word": "Frog",
+                "startMs": 49580,
+                "endMs": 49820
+              },
+              {
+                "word": "Creek,",
+                "startMs": 49820,
+                "endMs": 50100
+              },
+              {
+                "word": "Pennsylvania.”",
+                "startMs": 50480,
+                "endMs": 50840
+              }
+            ]
+          },
+          {
+            "startMs": 51620,
+            "endMs": 52160,
+            "text": "“Run, Jack!”",
+            "words": [
+              {
+                "word": "“Run,",
+                "startMs": 51620,
+                "endMs": 51840
+              },
+              {
+                "word": "Jack!”",
+                "startMs": 51840,
+                "endMs": 52160
+              }
+            ]
+          },
+          {
+            "startMs": 52660,
+            "endMs": 53400,
+            "text": "said Annie.",
+            "words": [
+              {
+                "word": "said",
+                "startMs": 52660,
+                "endMs": 53040
+              },
+              {
+                "word": "Annie.",
+                "startMs": 53040,
+                "endMs": 53400
+              }
+            ]
+          },
+          {
+            "startMs": 54060,
+            "endMs": 54940,
+            "text": "She ran up the road.",
+            "words": [
+              {
+                "word": "She",
+                "startMs": 54060,
+                "endMs": 54100
+              },
+              {
+                "word": "ran",
+                "startMs": 54100,
+                "endMs": 54280
+              },
+              {
+                "word": "up",
+                "startMs": 54280,
+                "endMs": 54500
+              },
+              {
+                "word": "the",
+                "startMs": 54500,
+                "endMs": 54680
+              },
+              {
+                "word": "road.",
+                "startMs": 54680,
+                "endMs": 54940
+              }
+            ]
+          },
+          {
+            "startMs": 54940,
+            "endMs": 56480,
+            "text": "Oh, brother.",
+            "words": [
+              {
+                "word": "Oh,",
+                "startMs": 54940,
+                "endMs": 56120
+              },
+              {
+                "word": "brother.",
+                "startMs": 56220,
+                "endMs": 56480
+              }
+            ]
+          },
+          {
+            "startMs": 57180,
+            "endMs": 61040,
+            "text": "This is what he got for spending time with his seven-year-old sister.",
+            "words": [
+              {
+                "word": "This",
+                "startMs": 57180,
+                "endMs": 57380
+              },
+              {
+                "word": "is",
+                "startMs": 57380,
+                "endMs": 57520
+              },
+              {
+                "word": "what",
+                "startMs": 57520,
+                "endMs": 57740
+              },
+              {
+                "word": "he",
+                "startMs": 57740,
+                "endMs": 57900
+              },
+              {
+                "word": "got",
+                "startMs": 57900,
+                "endMs": 58160
+              },
+              {
+                "word": "for",
+                "startMs": 58160,
+                "endMs": 58420
+              },
+              {
+                "word": "spending",
+                "startMs": 58420,
+                "endMs": 58820
+              },
+              {
+                "word": "time",
+                "startMs": 58820,
+                "endMs": 59220
+              },
+              {
+                "word": "with",
+                "startMs": 59220,
+                "endMs": 59660
+              },
+              {
+                "word": "his",
+                "startMs": 59660,
+                "endMs": 59820
+              },
+              {
+                "word": "seven-year-old",
+                "startMs": 59820,
+                "endMs": 60560
+              },
+              {
+                "word": "sister.",
+                "startMs": 60560,
+                "endMs": 61040
+              }
+            ]
+          },
+          {
+            "startMs": 61800,
+            "endMs": 63640,
+            "text": "Annie loved pretend stuff.",
+            "words": [
+              {
+                "word": "Annie",
+                "startMs": 61800,
+                "endMs": 62200
+              },
+              {
+                "word": "loved",
+                "startMs": 62200,
+                "endMs": 62520
+              },
+              {
+                "word": "pretend",
+                "startMs": 62520,
+                "endMs": 62860
+              },
+              {
+                "word": "stuff.",
+                "startMs": 62860,
+                "endMs": 63640
+              }
+            ]
+          },
+          {
+            "startMs": 64200,
+            "endMs": 65680,
+            "text": "But Jack was eight and a half.",
+            "words": [
+              {
+                "word": "But",
+                "startMs": 64200,
+                "endMs": 64480
+              },
+              {
+                "word": "Jack",
+                "startMs": 64480,
+                "endMs": 64660
+              },
+              {
+                "word": "was",
+                "startMs": 64660,
+                "endMs": 64980
+              },
+              {
+                "word": "eight",
+                "startMs": 64980,
+                "endMs": 65180
+              },
+              {
+                "word": "and",
+                "startMs": 65180,
+                "endMs": 65320
+              },
+              {
+                "word": "a",
+                "startMs": 65320,
+                "endMs": 65380
+              },
+              {
+                "word": "half.",
+                "startMs": 65380,
+                "endMs": 65680
+              }
+            ]
+          },
+          {
+            "startMs": 66060,
+            "endMs": 67440,
+            "text": "He liked real things.",
+            "words": [
+              {
+                "word": "He",
+                "startMs": 66060,
+                "endMs": 66320
+              },
+              {
+                "word": "liked",
+                "startMs": 66320,
+                "endMs": 66520
+              },
+              {
+                "word": "real",
+                "startMs": 66520,
+                "endMs": 66900
+              },
+              {
+                "word": "things.",
+                "startMs": 66900,
+                "endMs": 67440
+              }
+            ]
+          },
+          {
+            "startMs": 68100,
+            "endMs": 69160,
+            "text": "“Watch out, Jack!",
+            "words": [
+              {
+                "word": "“Watch",
+                "startMs": 68100,
+                "endMs": 68680
+              },
+              {
+                "word": "out,",
+                "startMs": 68680,
+                "endMs": 68920
+              },
+              {
+                "word": "Jack!",
+                "startMs": 69040,
+                "endMs": 69160
+              }
+            ]
+          },
+          {
+            "startMs": 69660,
+            "endMs": 70620,
+            "text": "The monster’s coming!",
+            "words": [
+              {
+                "word": "The",
+                "startMs": 69660,
+                "endMs": 69760
+              },
+              {
+                "word": "monster’s",
+                "startMs": 69760,
+                "endMs": 70260
+              },
+              {
+                "word": "coming!",
+                "startMs": 70260,
+                "endMs": 70620
+              }
+            ]
+          },
+          {
+            "startMs": 71000,
+            "endMs": 71440,
+            "text": "Race you!”",
+            "words": [
+              {
+                "word": "Race",
+                "startMs": 71000,
+                "endMs": 71140
+              },
+              {
+                "word": "you!”",
+                "startMs": 71140,
+                "endMs": 71440
+              }
+            ]
+          },
+          {
+            "startMs": 72100,
+            "endMs": 74200,
+            "text": "“No, thanks,” said Jack.",
+            "words": [
+              {
+                "word": "“No,",
+                "startMs": 72100,
+                "endMs": 72580
+              },
+              {
+                "word": "thanks,”",
+                "startMs": 72580,
+                "endMs": 72940
+              },
+              {
+                "word": "said",
+                "startMs": 73520,
+                "endMs": 73880
+              },
+              {
+                "word": "Jack.",
+                "startMs": 73880,
+                "endMs": 74200
+              }
+            ]
+          },
+          {
+            "startMs": 75020,
+            "endMs": 76920,
+            "text": "Annie raced alone into the woods.",
+            "words": [
+              {
+                "word": "Annie",
+                "startMs": 75020,
+                "endMs": 75460
+              },
+              {
+                "word": "raced",
+                "startMs": 75460,
+                "endMs": 75760
+              },
+              {
+                "word": "alone",
+                "startMs": 75760,
+                "endMs": 76160
+              },
+              {
+                "word": "into",
+                "startMs": 76160,
+                "endMs": 76420
+              },
+              {
+                "word": "the",
+                "startMs": 76420,
+                "endMs": 76680
+              },
+              {
+                "word": "woods.",
+                "startMs": 76680,
+                "endMs": 76920
+              }
+            ]
+          },
+          {
+            "startMs": 77640,
+            "endMs": 78680,
+            "text": "Jack looked at the sky.",
+            "words": [
+              {
+                "word": "Jack",
+                "startMs": 77640,
+                "endMs": 77780
+              },
+              {
+                "word": "looked",
+                "startMs": 77780,
+                "endMs": 78080
+              },
+              {
+                "word": "at",
+                "startMs": 78080,
+                "endMs": 78280
+              },
+              {
+                "word": "the",
+                "startMs": 78280,
+                "endMs": 78420
+              },
+              {
+                "word": "sky.",
+                "startMs": 78420,
+                "endMs": 78680
+              }
+            ]
+          },
+          {
+            "startMs": 79320,
+            "endMs": 80520,
+            "text": "The sun was about to set.",
+            "words": [
+              {
+                "word": "The",
+                "startMs": 79320,
+                "endMs": 79380
+              },
+              {
+                "word": "sun",
+                "startMs": 79380,
+                "endMs": 79560
+              },
+              {
+                "word": "was",
+                "startMs": 79560,
+                "endMs": 79780
+              },
+              {
+                "word": "about",
+                "startMs": 79780,
+                "endMs": 80060
+              },
+              {
+                "word": "to",
+                "startMs": 80060,
+                "endMs": 80260
+              },
+              {
+                "word": "set.",
+                "startMs": 80260,
+                "endMs": 80520
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "startMs": 80520,
+        "endMs": 130001,
+        "sentences": [
+          {
+            "startMs": 80520,
+            "endMs": 82100,
+            "text": "“Come on, Annie!",
+            "words": [
+              {
+                "word": "“Come",
+                "startMs": 80520,
+                "endMs": 81660
+              },
+              {
+                "word": "on,",
+                "startMs": 81660,
+                "endMs": 81880
+              },
+              {
+                "word": "Annie!",
+                "startMs": 82020,
+                "endMs": 82100
+              }
+            ]
+          },
+          {
+            "startMs": 82700,
+            "endMs": 83880,
+            "text": "It’s time to go home!”",
+            "words": [
+              {
+                "word": "It’s",
+                "startMs": 82700,
+                "endMs": 83000
+              },
+              {
+                "word": "time",
+                "startMs": 83000,
+                "endMs": 83200
+              },
+              {
+                "word": "to",
+                "startMs": 83200,
+                "endMs": 83360
+              },
+              {
+                "word": "go",
+                "startMs": 83360,
+                "endMs": 83500
+              },
+              {
+                "word": "home!”",
+                "startMs": 83500,
+                "endMs": 83880
+              }
+            ]
+          },
+          {
+            "startMs": 84860,
+            "endMs": 85920,
+            "text": "But Annie had disappeared.",
+            "words": [
+              {
+                "word": "But",
+                "startMs": 84860,
+                "endMs": 85060
+              },
+              {
+                "word": "Annie",
+                "startMs": 85060,
+                "endMs": 85220
+              },
+              {
+                "word": "had",
+                "startMs": 85220,
+                "endMs": 85480
+              },
+              {
+                "word": "disappeared.",
+                "startMs": 85480,
+                "endMs": 85920
+              }
+            ]
+          },
+          {
+            "startMs": 87080,
+            "endMs": 87640,
+            "text": "Jack waited.",
+            "words": [
+              {
+                "word": "Jack",
+                "startMs": 87080,
+                "endMs": 87320
+              },
+              {
+                "word": "waited.",
+                "startMs": 87320,
+                "endMs": 87640
+              }
+            ]
+          },
+          {
+            "startMs": 88500,
+            "endMs": 89240,
+            "text": "No Annie.",
+            "words": [
+              {
+                "word": "No",
+                "startMs": 88500,
+                "endMs": 88980
+              },
+              {
+                "word": "Annie.",
+                "startMs": 88980,
+                "endMs": 89240
+              }
+            ]
+          },
+          {
+            "startMs": 89940,
+            "endMs": 90580,
+            "text": "“Annie!”",
+            "words": [
+              {
+                "word": "“Annie!”",
+                "startMs": 89940,
+                "endMs": 90580
+              }
+            ]
+          },
+          {
+            "startMs": 91220,
+            "endMs": 92240,
+            "text": "he shouted again.",
+            "words": [
+              {
+                "word": "he",
+                "startMs": 91220,
+                "endMs": 91560
+              },
+              {
+                "word": "shouted",
+                "startMs": 91560,
+                "endMs": 91780
+              },
+              {
+                "word": "again.",
+                "startMs": 91780,
+                "endMs": 92240
+              }
+            ]
+          },
+          {
+            "startMs": 93100,
+            "endMs": 93540,
+            "text": "“Jack!",
+            "words": [
+              {
+                "word": "“Jack!",
+                "startMs": 93100,
+                "endMs": 93540
+              }
+            ]
+          },
+          {
+            "startMs": 93940,
+            "endMs": 94300,
+            "text": "Jack!",
+            "words": [
+              {
+                "word": "Jack!",
+                "startMs": 93940,
+                "endMs": 94300
+              }
+            ]
+          },
+          {
+            "startMs": 94560,
+            "endMs": 94840,
+            "text": "Come here!”",
+            "words": [
+              {
+                "word": "Come",
+                "startMs": 94560,
+                "endMs": 94600
+              },
+              {
+                "word": "here!”",
+                "startMs": 94600,
+                "endMs": 94840
+              }
+            ]
+          },
+          {
+            "startMs": 95600,
+            "endMs": 96860,
+            "text": "Jack groaned.",
+            "words": [
+              {
+                "word": "Jack",
+                "startMs": 95600,
+                "endMs": 96240
+              },
+              {
+                "word": "groaned.",
+                "startMs": 96240,
+                "endMs": 96860
+              }
+            ]
+          },
+          {
+            "startMs": 97320,
+            "endMs": 99260,
+            "text": "“This better be good,” he said.",
+            "words": [
+              {
+                "word": "“This",
+                "startMs": 97320,
+                "endMs": 97380
+              },
+              {
+                "word": "better",
+                "startMs": 97380,
+                "endMs": 97700
+              },
+              {
+                "word": "be",
+                "startMs": 97700,
+                "endMs": 98000
+              },
+              {
+                "word": "good,”",
+                "startMs": 98000,
+                "endMs": 98340
+              },
+              {
+                "word": "he",
+                "startMs": 98760,
+                "endMs": 98980
+              },
+              {
+                "word": "said.",
+                "startMs": 98980,
+                "endMs": 99260
+              }
+            ]
+          },
+          {
+            "startMs": 100100,
+            "endMs": 102980,
+            "text": "Jack left the road and headed into the woods.",
+            "words": [
+              {
+                "word": "Jack",
+                "startMs": 100100,
+                "endMs": 100580
+              },
+              {
+                "word": "left",
+                "startMs": 100580,
+                "endMs": 100860
+              },
+              {
+                "word": "the",
+                "startMs": 100860,
+                "endMs": 101120
+              },
+              {
+                "word": "road",
+                "startMs": 101120,
+                "endMs": 101400
+              },
+              {
+                "word": "and",
+                "startMs": 101400,
+                "endMs": 101960
+              },
+              {
+                "word": "headed",
+                "startMs": 101960,
+                "endMs": 102200
+              },
+              {
+                "word": "into",
+                "startMs": 102200,
+                "endMs": 102560
+              },
+              {
+                "word": "the",
+                "startMs": 102560,
+                "endMs": 102700
+              },
+              {
+                "word": "woods.",
+                "startMs": 102700,
+                "endMs": 102980
+              }
+            ]
+          },
+          {
+            "startMs": 103620,
+            "endMs": 106900,
+            "text": "The trees were lit with a golden late-afternoon light.",
+            "words": [
+              {
+                "word": "The",
+                "startMs": 103620,
+                "endMs": 103840
+              },
+              {
+                "word": "trees",
+                "startMs": 103840,
+                "endMs": 104080
+              },
+              {
+                "word": "were",
+                "startMs": 104080,
+                "endMs": 104380
+              },
+              {
+                "word": "lit",
+                "startMs": 104380,
+                "endMs": 104620
+              },
+              {
+                "word": "with",
+                "startMs": 104620,
+                "endMs": 105260
+              },
+              {
+                "word": "a",
+                "startMs": 105260,
+                "endMs": 105400
+              },
+              {
+                "word": "golden",
+                "startMs": 105400,
+                "endMs": 105700
+              },
+              {
+                "word": "late-afternoon",
+                "startMs": 105700,
+                "endMs": 106460
+              },
+              {
+                "word": "light.",
+                "startMs": 106460,
+                "endMs": 106900
+              }
+            ]
+          },
+          {
+            "startMs": 106900,
+            "endMs": 108380,
+            "text": "“Come here!”",
+            "words": [
+              {
+                "word": "“Come",
+                "startMs": 106900,
+                "endMs": 108100
+              },
+              {
+                "word": "here!”",
+                "startMs": 108100,
+                "endMs": 108380
+              }
+            ]
+          },
+          {
+            "startMs": 108900,
+            "endMs": 109600,
+            "text": "called Annie.",
+            "words": [
+              {
+                "word": "called",
+                "startMs": 108900,
+                "endMs": 109300
+              },
+              {
+                "word": "Annie.",
+                "startMs": 109300,
+                "endMs": 109600
+              }
+            ]
+          },
+          {
+            "startMs": 110480,
+            "endMs": 111480,
+            "text": "There she was.",
+            "words": [
+              {
+                "word": "There",
+                "startMs": 110480,
+                "endMs": 110940
+              },
+              {
+                "word": "she",
+                "startMs": 110940,
+                "endMs": 111160
+              },
+              {
+                "word": "was.",
+                "startMs": 111160,
+                "endMs": 111480
+              }
+            ]
+          },
+          {
+            "startMs": 112020,
+            "endMs": 113980,
+            "text": "Standing under a tall oak tree.",
+            "words": [
+              {
+                "word": "Standing",
+                "startMs": 112020,
+                "endMs": 112400
+              },
+              {
+                "word": "under",
+                "startMs": 112400,
+                "endMs": 112860
+              },
+              {
+                "word": "a",
+                "startMs": 112860,
+                "endMs": 113020
+              },
+              {
+                "word": "tall",
+                "startMs": 113020,
+                "endMs": 113340
+              },
+              {
+                "word": "oak",
+                "startMs": 113340,
+                "endMs": 113580
+              },
+              {
+                "word": "tree.",
+                "startMs": 113580,
+                "endMs": 113980
+              }
+            ]
+          },
+          {
+            "startMs": 114620,
+            "endMs": 116300,
+            "text": "“Look,” she said.",
+            "words": [
+              {
+                "word": "“Look,”",
+                "startMs": 114620,
+                "endMs": 115180
+              },
+              {
+                "word": "she",
+                "startMs": 115640,
+                "endMs": 115980
+              },
+              {
+                "word": "said.",
+                "startMs": 115980,
+                "endMs": 116300
+              }
+            ]
+          },
+          {
+            "startMs": 116900,
+            "endMs": 118620,
+            "text": "She was pointing at a rope ladder.",
+            "words": [
+              {
+                "word": "She",
+                "startMs": 116900,
+                "endMs": 117100
+              },
+              {
+                "word": "was",
+                "startMs": 117100,
+                "endMs": 117240
+              },
+              {
+                "word": "pointing",
+                "startMs": 117240,
+                "endMs": 117620
+              },
+              {
+                "word": "at",
+                "startMs": 117620,
+                "endMs": 118000
+              },
+              {
+                "word": "a",
+                "startMs": 118000,
+                "endMs": 118100
+              },
+              {
+                "word": "rope",
+                "startMs": 118100,
+                "endMs": 118300
+              },
+              {
+                "word": "ladder.",
+                "startMs": 118300,
+                "endMs": 118620
+              }
+            ]
+          },
+          {
+            "startMs": 119460,
+            "endMs": 122660,
+            "text": "The longest rope ladder Jack had ever seen.",
+            "words": [
+              {
+                "word": "The",
+                "startMs": 119460,
+                "endMs": 119840
+              },
+              {
+                "word": "longest",
+                "startMs": 119840,
+                "endMs": 120320
+              },
+              {
+                "word": "rope",
+                "startMs": 120320,
+                "endMs": 120700
+              },
+              {
+                "word": "ladder",
+                "startMs": 120700,
+                "endMs": 121140
+              },
+              {
+                "word": "Jack",
+                "startMs": 121140,
+                "endMs": 121420
+              },
+              {
+                "word": "had",
+                "startMs": 121420,
+                "endMs": 121780
+              },
+              {
+                "word": "ever",
+                "startMs": 121780,
+                "endMs": 122200
+              },
+              {
+                "word": "seen.",
+                "startMs": 122200,
+                "endMs": 122660
+              }
+            ]
+          },
+          {
+            "startMs": 123440,
+            "endMs": 125440,
+            "text": "“Wow,” he whispered.",
+            "words": [
+              {
+                "word": "“Wow,”",
+                "startMs": 123440,
+                "endMs": 124120
+              },
+              {
+                "word": "he",
+                "startMs": 124900,
+                "endMs": 125200
+              },
+              {
+                "word": "whispered.",
+                "startMs": 125200,
+                "endMs": 125440
+              }
+            ]
+          },
+          {
+            "startMs": 126540,
+            "endMs": 129440,
+            "text": "The ladder went all the way up to the top of the tree.",
+            "words": [
+              {
+                "word": "The",
+                "startMs": 126540,
+                "endMs": 126780
+              },
+              {
+                "word": "ladder",
+                "startMs": 126780,
+                "endMs": 127080
+              },
+              {
+                "word": "went",
+                "startMs": 127080,
+                "endMs": 127300
+              },
+              {
+                "word": "all",
+                "startMs": 127300,
+                "endMs": 127720
+              },
+              {
+                "word": "the",
+                "startMs": 127720,
+                "endMs": 127880
+              },
+              {
+                "word": "way",
+                "startMs": 127880,
+                "endMs": 128080
+              },
+              {
+                "word": "up",
+                "startMs": 128080,
+                "endMs": 128260
+              },
+              {
+                "word": "to",
+                "startMs": 128260,
+                "endMs": 128460
+              },
+              {
+                "word": "the",
+                "startMs": 128460,
+                "endMs": 128580
+              },
+              {
+                "word": "top",
+                "startMs": 128580,
+                "endMs": 128900
+              },
+              {
+                "word": "of",
+                "startMs": 128900,
+                "endMs": 129040
+              },
+              {
+                "word": "the",
+                "startMs": 129040,
+                "endMs": 129140
+              },
+              {
+                "word": "tree.",
+                "startMs": 129140,
+                "endMs": 129440
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "startMs": 130001,
+        "endMs": 163420,
+        "sentences": [
+          {
+            "startMs": 130180,
+            "endMs": 133420,
+            "text": "There—at the top—was a tree house.",
+            "words": [
+              {
+                "word": "There—at",
+                "startMs": 130180,
+                "endMs": 131360
+              },
+              {
+                "word": "the",
+                "startMs": 131360,
+                "endMs": 131520
+              },
+              {
+                "word": "top—was",
+                "startMs": 131520,
+                "endMs": 132720
+              },
+              {
+                "word": "a",
+                "startMs": 132720,
+                "endMs": 132860
+              },
+              {
+                "word": "tree",
+                "startMs": 132860,
+                "endMs": 133060
+              },
+              {
+                "word": "house.",
+                "startMs": 133060,
+                "endMs": 133420
+              }
+            ]
+          },
+          {
+            "startMs": 133420,
+            "endMs": 136020,
+            "text": "It was tucked between two branches.",
+            "words": [
+              {
+                "word": "It",
+                "startMs": 133420,
+                "endMs": 134520
+              },
+              {
+                "word": "was",
+                "startMs": 134520,
+                "endMs": 134660
+              },
+              {
+                "word": "tucked",
+                "startMs": 134660,
+                "endMs": 134860
+              },
+              {
+                "word": "between",
+                "startMs": 134860,
+                "endMs": 135340
+              },
+              {
+                "word": "two",
+                "startMs": 135340,
+                "endMs": 135680
+              },
+              {
+                "word": "branches.",
+                "startMs": 135680,
+                "endMs": 136020
+              }
+            ]
+          },
+          {
+            "startMs": 136980,
+            "endMs": 141220,
+            "text": "“That must be the highest tree house in the world,” said Annie.",
+            "words": [
+              {
+                "word": "“That",
+                "startMs": 136980,
+                "endMs": 137580
+              },
+              {
+                "word": "must",
+                "startMs": 137580,
+                "endMs": 137760
+              },
+              {
+                "word": "be",
+                "startMs": 137760,
+                "endMs": 138040
+              },
+              {
+                "word": "the",
+                "startMs": 138040,
+                "endMs": 138200
+              },
+              {
+                "word": "highest",
+                "startMs": 138200,
+                "endMs": 138640
+              },
+              {
+                "word": "tree",
+                "startMs": 138640,
+                "endMs": 138960
+              },
+              {
+                "word": "house",
+                "startMs": 138960,
+                "endMs": 139220
+              },
+              {
+                "word": "in",
+                "startMs": 139220,
+                "endMs": 139420
+              },
+              {
+                "word": "the",
+                "startMs": 139420,
+                "endMs": 139520
+              },
+              {
+                "word": "world,”",
+                "startMs": 139520,
+                "endMs": 140040
+              },
+              {
+                "word": "said",
+                "startMs": 140040,
+                "endMs": 140940
+              },
+              {
+                "word": "Annie.",
+                "startMs": 140940,
+                "endMs": 141220
+              }
+            ]
+          },
+          {
+            "startMs": 141760,
+            "endMs": 142960,
+            "text": "“Who built it?”",
+            "words": [
+              {
+                "word": "“Who",
+                "startMs": 141760,
+                "endMs": 142400
+              },
+              {
+                "word": "built",
+                "startMs": 142400,
+                "endMs": 142660
+              },
+              {
+                "word": "it?”",
+                "startMs": 142660,
+                "endMs": 142960
+              }
+            ]
+          },
+          {
+            "startMs": 143400,
+            "endMs": 143980,
+            "text": "asked Jack.",
+            "words": [
+              {
+                "word": "asked",
+                "startMs": 143400,
+                "endMs": 143700
+              },
+              {
+                "word": "Jack.",
+                "startMs": 143700,
+                "endMs": 143980
+              }
+            ]
+          },
+          {
+            "startMs": 144520,
+            "endMs": 145700,
+            "text": "“I’ve never seen it before.”",
+            "words": [
+              {
+                "word": "“I’ve",
+                "startMs": 144520,
+                "endMs": 144840
+              },
+              {
+                "word": "never",
+                "startMs": 144840,
+                "endMs": 144920
+              },
+              {
+                "word": "seen",
+                "startMs": 144920,
+                "endMs": 145260
+              },
+              {
+                "word": "it",
+                "startMs": 145260,
+                "endMs": 145420
+              },
+              {
+                "word": "before.”",
+                "startMs": 145420,
+                "endMs": 145700
+              }
+            ]
+          },
+          {
+            "startMs": 146540,
+            "endMs": 147560,
+            "text": "“I don’t know.",
+            "words": [
+              {
+                "word": "“I",
+                "startMs": 146540,
+                "endMs": 147180
+              },
+              {
+                "word": "don’t",
+                "startMs": 147180,
+                "endMs": 147380
+              },
+              {
+                "word": "know.",
+                "startMs": 147380,
+                "endMs": 147560
+              }
+            ]
+          },
+          {
+            "startMs": 147740,
+            "endMs": 149700,
+            "text": "But I’m going up,” said Annie.",
+            "words": [
+              {
+                "word": "But",
+                "startMs": 147740,
+                "endMs": 147820
+              },
+              {
+                "word": "I’m",
+                "startMs": 147820,
+                "endMs": 148040
+              },
+              {
+                "word": "going",
+                "startMs": 148040,
+                "endMs": 148260
+              },
+              {
+                "word": "up,”",
+                "startMs": 148260,
+                "endMs": 148560
+              },
+              {
+                "word": "said",
+                "startMs": 148960,
+                "endMs": 149320
+              },
+              {
+                "word": "Annie.",
+                "startMs": 149320,
+                "endMs": 149700
+              }
+            ]
+          },
+          {
+            "startMs": 150500,
+            "endMs": 151140,
+            "text": "“No.",
+            "words": [
+              {
+                "word": "“No.",
+                "startMs": 150500,
+                "endMs": 151140
+              }
+            ]
+          },
+          {
+            "startMs": 151520,
+            "endMs": 154240,
+            "text": "We don’t know who it belongs to,” said Jack.",
+            "words": [
+              {
+                "word": "We",
+                "startMs": 151520,
+                "endMs": 151620
+              },
+              {
+                "word": "don’t",
+                "startMs": 151620,
+                "endMs": 151740
+              },
+              {
+                "word": "know",
+                "startMs": 151740,
+                "endMs": 151900
+              },
+              {
+                "word": "who",
+                "startMs": 151900,
+                "endMs": 152060
+              },
+              {
+                "word": "it",
+                "startMs": 152060,
+                "endMs": 152180
+              },
+              {
+                "word": "belongs",
+                "startMs": 152180,
+                "endMs": 152420
+              },
+              {
+                "word": "to,”",
+                "startMs": 152420,
+                "endMs": 152940
+              },
+              {
+                "word": "said",
+                "startMs": 153400,
+                "endMs": 153880
+              },
+              {
+                "word": "Jack.",
+                "startMs": 153880,
+                "endMs": 154240
+              }
+            ]
+          },
+          {
+            "startMs": 154760,
+            "endMs": 157700,
+            "text": "“Just for a teeny minute,” said Annie.",
+            "words": [
+              {
+                "word": "“Just",
+                "startMs": 154760,
+                "endMs": 155340
+              },
+              {
+                "word": "for",
+                "startMs": 155340,
+                "endMs": 155560
+              },
+              {
+                "word": "a",
+                "startMs": 155560,
+                "endMs": 155700
+              },
+              {
+                "word": "teeny",
+                "startMs": 155700,
+                "endMs": 156060
+              },
+              {
+                "word": "minute,”",
+                "startMs": 156060,
+                "endMs": 156460
+              },
+              {
+                "word": "said",
+                "startMs": 156820,
+                "endMs": 157260
+              },
+              {
+                "word": "Annie.",
+                "startMs": 157260,
+                "endMs": 157700
+              }
+            ]
+          },
+          {
+            "startMs": 158360,
+            "endMs": 159660,
+            "text": "She started up the ladder.",
+            "words": [
+              {
+                "word": "She",
+                "startMs": 158360,
+                "endMs": 158640
+              },
+              {
+                "word": "started",
+                "startMs": 158640,
+                "endMs": 158940
+              },
+              {
+                "word": "up",
+                "startMs": 158940,
+                "endMs": 159180
+              },
+              {
+                "word": "the",
+                "startMs": 159180,
+                "endMs": 159360
+              },
+              {
+                "word": "ladder.",
+                "startMs": 159360,
+                "endMs": 159660
+              }
+            ]
+          },
+          {
+            "startMs": 159660,
+            "endMs": 161420,
+            "text": "“Annie, come back!”",
+            "words": [
+              {
+                "word": "“Annie,",
+                "startMs": 159660,
+                "endMs": 160620
+              },
+              {
+                "word": "come",
+                "startMs": 160620,
+                "endMs": 161000
+              },
+              {
+                "word": "back!”",
+                "startMs": 161000,
+                "endMs": 161420
+              }
+            ]
+          },
+          {
+            "startMs": 162200,
+            "endMs": 163420,
+            "text": "She kept climbing.",
+            "words": [
+              {
+                "word": "She",
+                "startMs": 162200,
+                "endMs": 162680
+              },
+              {
+                "word": "kept",
+                "startMs": 162680,
+                "endMs": 162860
+              },
+              {
+                "word": "climbing.",
+                "startMs": 162860,
+                "endMs": 163420
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "startMs": 164400,
+        "endMs": 197640,
+        "sentences": [
+          {
+            "startMs": 164400,
+            "endMs": 165300,
+            "text": "Jack sighed.",
+            "words": [
+              {
+                "word": "Jack",
+                "startMs": 164400,
+                "endMs": 164920
+              },
+              {
+                "word": "sighed.",
+                "startMs": 164920,
+                "endMs": 165300
+              }
+            ]
+          },
+          {
+            "startMs": 166140,
+            "endMs": 167880,
+            "text": "“Annie, it’s almost dark.",
+            "words": [
+              {
+                "word": "“Annie,",
+                "startMs": 166140,
+                "endMs": 166400
+              },
+              {
+                "word": "it’s",
+                "startMs": 166740,
+                "endMs": 167120
+              },
+              {
+                "word": "almost",
+                "startMs": 167120,
+                "endMs": 167400
+              },
+              {
+                "word": "dark.",
+                "startMs": 167400,
+                "endMs": 167880
+              }
+            ]
+          },
+          {
+            "startMs": 168120,
+            "endMs": 169060,
+            "text": "We have to go home.”",
+            "words": [
+              {
+                "word": "We",
+                "startMs": 168120,
+                "endMs": 168180
+              },
+              {
+                "word": "have",
+                "startMs": 168180,
+                "endMs": 168340
+              },
+              {
+                "word": "to",
+                "startMs": 168340,
+                "endMs": 168520
+              },
+              {
+                "word": "go",
+                "startMs": 168520,
+                "endMs": 168700
+              },
+              {
+                "word": "home.”",
+                "startMs": 168700,
+                "endMs": 169060
+              }
+            ]
+          },
+          {
+            "startMs": 170040,
+            "endMs": 172600,
+            "text": "Annie disappeared inside the tree house.",
+            "words": [
+              {
+                "word": "Annie",
+                "startMs": 170040,
+                "endMs": 170600
+              },
+              {
+                "word": "disappeared",
+                "startMs": 170600,
+                "endMs": 171100
+              },
+              {
+                "word": "inside",
+                "startMs": 171100,
+                "endMs": 171680
+              },
+              {
+                "word": "the",
+                "startMs": 171680,
+                "endMs": 172140
+              },
+              {
+                "word": "tree",
+                "startMs": 172140,
+                "endMs": 172300
+              },
+              {
+                "word": "house.",
+                "startMs": 172300,
+                "endMs": 172600
+              }
+            ]
+          },
+          {
+            "startMs": 173340,
+            "endMs": 174020,
+            "text": "“An-nie!”",
+            "words": [
+              {
+                "word": "“An-nie!”",
+                "startMs": 173340,
+                "endMs": 174020
+              }
+            ]
+          },
+          {
+            "startMs": 174780,
+            "endMs": 176340,
+            "text": "Jack waited a moment.",
+            "words": [
+              {
+                "word": "Jack",
+                "startMs": 174780,
+                "endMs": 175460
+              },
+              {
+                "word": "waited",
+                "startMs": 175460,
+                "endMs": 175780
+              },
+              {
+                "word": "a",
+                "startMs": 175780,
+                "endMs": 176000
+              },
+              {
+                "word": "moment.",
+                "startMs": 176000,
+                "endMs": 176340
+              }
+            ]
+          },
+          {
+            "startMs": 176940,
+            "endMs": 180920,
+            "text": "He was about to call again when Annie poked her head out of the tree house window.",
+            "words": [
+              {
+                "word": "He",
+                "startMs": 176940,
+                "endMs": 177120
+              },
+              {
+                "word": "was",
+                "startMs": 177120,
+                "endMs": 177220
+              },
+              {
+                "word": "about",
+                "startMs": 177220,
+                "endMs": 177440
+              },
+              {
+                "word": "to",
+                "startMs": 177440,
+                "endMs": 177640
+              },
+              {
+                "word": "call",
+                "startMs": 177640,
+                "endMs": 177820
+              },
+              {
+                "word": "again",
+                "startMs": 177820,
+                "endMs": 178240
+              },
+              {
+                "word": "when",
+                "startMs": 178240,
+                "endMs": 178680
+              },
+              {
+                "word": "Annie",
+                "startMs": 178680,
+                "endMs": 178900
+              },
+              {
+                "word": "poked",
+                "startMs": 178900,
+                "endMs": 179180
+              },
+              {
+                "word": "her",
+                "startMs": 179180,
+                "endMs": 179420
+              },
+              {
+                "word": "head",
+                "startMs": 179420,
+                "endMs": 179680
+              },
+              {
+                "word": "out",
+                "startMs": 179680,
+                "endMs": 179960
+              },
+              {
+                "word": "of",
+                "startMs": 179960,
+                "endMs": 180080
+              },
+              {
+                "word": "the",
+                "startMs": 180080,
+                "endMs": 180200
+              },
+              {
+                "word": "tree",
+                "startMs": 180200,
+                "endMs": 180380
+              },
+              {
+                "word": "house",
+                "startMs": 180380,
+                "endMs": 180600
+              },
+              {
+                "word": "window.",
+                "startMs": 180600,
+                "endMs": 180920
+              }
+            ]
+          },
+          {
+            "startMs": 181840,
+            "endMs": 182520,
+            "text": "“Books!”",
+            "words": [
+              {
+                "word": "“Books!”",
+                "startMs": 181840,
+                "endMs": 182520
+              }
+            ]
+          },
+          {
+            "startMs": 183340,
+            "endMs": 183960,
+            "text": "she shouted.",
+            "words": [
+              {
+                "word": "she",
+                "startMs": 183340,
+                "endMs": 183680
+              },
+              {
+                "word": "shouted.",
+                "startMs": 183680,
+                "endMs": 183960
+              }
+            ]
+          },
+          {
+            "startMs": 184740,
+            "endMs": 185100,
+            "text": "“What?”",
+            "words": [
+              {
+                "word": "“What?”",
+                "startMs": 184740,
+                "endMs": 185100
+              }
+            ]
+          },
+          {
+            "startMs": 185760,
+            "endMs": 187340,
+            "text": "“It’s filled with books!”",
+            "words": [
+              {
+                "word": "“It’s",
+                "startMs": 185760,
+                "endMs": 186260
+              },
+              {
+                "word": "filled",
+                "startMs": 186260,
+                "endMs": 186500
+              },
+              {
+                "word": "with",
+                "startMs": 186500,
+                "endMs": 186880
+              },
+              {
+                "word": "books!”",
+                "startMs": 186880,
+                "endMs": 187340
+              }
+            ]
+          },
+          {
+            "startMs": 188140,
+            "endMs": 189220,
+            "text": "Oh, man!",
+            "words": [
+              {
+                "word": "Oh,",
+                "startMs": 188140,
+                "endMs": 188820
+              },
+              {
+                "word": "man!",
+                "startMs": 189020,
+                "endMs": 189220
+              }
+            ]
+          },
+          {
+            "startMs": 189840,
+            "endMs": 191080,
+            "text": "Jack loved books.",
+            "words": [
+              {
+                "word": "Jack",
+                "startMs": 189840,
+                "endMs": 190060
+              },
+              {
+                "word": "loved",
+                "startMs": 190060,
+                "endMs": 190500
+              },
+              {
+                "word": "books.",
+                "startMs": 190500,
+                "endMs": 191080
+              }
+            ]
+          },
+          {
+            "startMs": 192180,
+            "endMs": 193880,
+            "text": "He pushed his glasses into place.",
+            "words": [
+              {
+                "word": "He",
+                "startMs": 192180,
+                "endMs": 192340
+              },
+              {
+                "word": "pushed",
+                "startMs": 192340,
+                "endMs": 192560
+              },
+              {
+                "word": "his",
+                "startMs": 192560,
+                "endMs": 192820
+              },
+              {
+                "word": "glasses",
+                "startMs": 192820,
+                "endMs": 193120
+              },
+              {
+                "word": "into",
+                "startMs": 193120,
+                "endMs": 193500
+              },
+              {
+                "word": "place.",
+                "startMs": 193500,
+                "endMs": 193880
+              }
+            ]
+          },
+          {
+            "startMs": 194340,
+            "endMs": 197640,
+            "text": "He gripped the sides of the rope ladder, and up he went.",
+            "words": [
+              {
+                "word": "He",
+                "startMs": 194340,
+                "endMs": 194500
+              },
+              {
+                "word": "gripped",
+                "startMs": 194500,
+                "endMs": 194740
+              },
+              {
+                "word": "the",
+                "startMs": 194740,
+                "endMs": 195000
+              },
+              {
+                "word": "sides",
+                "startMs": 195000,
+                "endMs": 195260
+              },
+              {
+                "word": "of",
+                "startMs": 195260,
+                "endMs": 195440
+              },
+              {
+                "word": "the",
+                "startMs": 195440,
+                "endMs": 195520
+              },
+              {
+                "word": "rope",
+                "startMs": 195520,
+                "endMs": 195700
+              },
+              {
+                "word": "ladder,",
+                "startMs": 195700,
+                "endMs": 195980
+              },
+              {
+                "word": "and",
+                "startMs": 196460,
+                "endMs": 196680
+              },
+              {
+                "word": "up",
+                "startMs": 196680,
+                "endMs": 197000
+              },
+              {
+                "word": "he",
+                "startMs": 197000,
+                "endMs": 197340
+              },
+              {
+                "word": "went.",
+                "startMs": 197340,
+                "endMs": 197640
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "startMs": 204120,
+        "endMs": 254840,
+        "sentences": [
+          {
+            "startMs": 204120,
+            "endMs": 207020,
+            "text": "Jack crawled through a hole in the tree house floor.",
+            "words": [
+              {
+                "word": "Jack",
+                "startMs": 204120,
+                "endMs": 204800
+              },
+              {
+                "word": "crawled",
+                "startMs": 204800,
+                "endMs": 205080
+              },
+              {
+                "word": "through",
+                "startMs": 205080,
+                "endMs": 205420
+              },
+              {
+                "word": "a",
+                "startMs": 205420,
+                "endMs": 205560
+              },
+              {
+                "word": "hole",
+                "startMs": 205560,
+                "endMs": 205780
+              },
+              {
+                "word": "in",
+                "startMs": 205780,
+                "endMs": 206100
+              },
+              {
+                "word": "the",
+                "startMs": 206100,
+                "endMs": 206220
+              },
+              {
+                "word": "tree",
+                "startMs": 206220,
+                "endMs": 206420
+              },
+              {
+                "word": "house",
+                "startMs": 206420,
+                "endMs": 206660
+              },
+              {
+                "word": "floor.",
+                "startMs": 206660,
+                "endMs": 207020
+              }
+            ]
+          },
+          {
+            "startMs": 207820,
+            "endMs": 208460,
+            "text": "Wow.",
+            "words": [
+              {
+                "word": "Wow.",
+                "startMs": 207820,
+                "endMs": 208460
+              }
+            ]
+          },
+          {
+            "startMs": 209480,
+            "endMs": 211860,
+            "text": "The tree house was filled with books.",
+            "words": [
+              {
+                "word": "The",
+                "startMs": 209480,
+                "endMs": 209820
+              },
+              {
+                "word": "tree",
+                "startMs": 209820,
+                "endMs": 210020
+              },
+              {
+                "word": "house",
+                "startMs": 210020,
+                "endMs": 210300
+              },
+              {
+                "word": "was",
+                "startMs": 210300,
+                "endMs": 210720
+              },
+              {
+                "word": "filled",
+                "startMs": 210720,
+                "endMs": 211360
+              },
+              {
+                "word": "with",
+                "startMs": 211360,
+                "endMs": 211580
+              },
+              {
+                "word": "books.",
+                "startMs": 211580,
+                "endMs": 211860
+              }
+            ]
+          },
+          {
+            "startMs": 212520,
+            "endMs": 213800,
+            "text": "Books everywhere.",
+            "words": [
+              {
+                "word": "Books",
+                "startMs": 212520,
+                "endMs": 213160
+              },
+              {
+                "word": "everywhere.",
+                "startMs": 213160,
+                "endMs": 213800
+              }
+            ]
+          },
+          {
+            "startMs": 214820,
+            "endMs": 217020,
+            "text": "Very old books with dusty covers.",
+            "words": [
+              {
+                "word": "Very",
+                "startMs": 214820,
+                "endMs": 214980
+              },
+              {
+                "word": "old",
+                "startMs": 214980,
+                "endMs": 215500
+              },
+              {
+                "word": "books",
+                "startMs": 215500,
+                "endMs": 215860
+              },
+              {
+                "word": "with",
+                "startMs": 215860,
+                "endMs": 216200
+              },
+              {
+                "word": "dusty",
+                "startMs": 216200,
+                "endMs": 216440
+              },
+              {
+                "word": "covers.",
+                "startMs": 216440,
+                "endMs": 217020
+              }
+            ]
+          },
+          {
+            "startMs": 217660,
+            "endMs": 219780,
+            "text": "New books with shiny, bright covers.",
+            "words": [
+              {
+                "word": "New",
+                "startMs": 217660,
+                "endMs": 217840
+              },
+              {
+                "word": "books",
+                "startMs": 217840,
+                "endMs": 218180
+              },
+              {
+                "word": "with",
+                "startMs": 218180,
+                "endMs": 218540
+              },
+              {
+                "word": "shiny,",
+                "startMs": 218540,
+                "endMs": 218900
+              },
+              {
+                "word": "bright",
+                "startMs": 218900,
+                "endMs": 219440
+              },
+              {
+                "word": "covers.",
+                "startMs": 219440,
+                "endMs": 219780
+              }
+            ]
+          },
+          {
+            "startMs": 220540,
+            "endMs": 221180,
+            "text": "“Look.",
+            "words": [
+              {
+                "word": "“Look.",
+                "startMs": 220540,
+                "endMs": 221180
+              }
+            ]
+          },
+          {
+            "startMs": 221880,
+            "endMs": 224720,
+            "text": "You can see far, far away,” said Annie.",
+            "words": [
+              {
+                "word": "You",
+                "startMs": 221880,
+                "endMs": 221960
+              },
+              {
+                "word": "can",
+                "startMs": 221960,
+                "endMs": 222120
+              },
+              {
+                "word": "see",
+                "startMs": 222120,
+                "endMs": 222360
+              },
+              {
+                "word": "far,",
+                "startMs": 222360,
+                "endMs": 222760
+              },
+              {
+                "word": "far",
+                "startMs": 222760,
+                "endMs": 223120
+              },
+              {
+                "word": "away,”",
+                "startMs": 223120,
+                "endMs": 223680
+              },
+              {
+                "word": "said",
+                "startMs": 224060,
+                "endMs": 224420
+              },
+              {
+                "word": "Annie.",
+                "startMs": 224420,
+                "endMs": 224720
+              }
+            ]
+          },
+          {
+            "startMs": 225320,
+            "endMs": 227180,
+            "text": "She was peering out the tree house window.",
+            "words": [
+              {
+                "word": "She",
+                "startMs": 225320,
+                "endMs": 225520
+              },
+              {
+                "word": "was",
+                "startMs": 225520,
+                "endMs": 225660
+              },
+              {
+                "word": "peering",
+                "startMs": 225660,
+                "endMs": 226080
+              },
+              {
+                "word": "out",
+                "startMs": 226080,
+                "endMs": 226260
+              },
+              {
+                "word": "the",
+                "startMs": 226260,
+                "endMs": 226420
+              },
+              {
+                "word": "tree",
+                "startMs": 226420,
+                "endMs": 226600
+              },
+              {
+                "word": "house",
+                "startMs": 226600,
+                "endMs": 226860
+              },
+              {
+                "word": "window.",
+                "startMs": 226860,
+                "endMs": 227180
+              }
+            ]
+          },
+          {
+            "startMs": 228260,
+            "endMs": 229920,
+            "text": "Jack looked out the window with her.",
+            "words": [
+              {
+                "word": "Jack",
+                "startMs": 228260,
+                "endMs": 228460
+              },
+              {
+                "word": "looked",
+                "startMs": 228460,
+                "endMs": 228780
+              },
+              {
+                "word": "out",
+                "startMs": 228780,
+                "endMs": 228980
+              },
+              {
+                "word": "the",
+                "startMs": 228980,
+                "endMs": 229160
+              },
+              {
+                "word": "window",
+                "startMs": 229160,
+                "endMs": 229480
+              },
+              {
+                "word": "with",
+                "startMs": 229480,
+                "endMs": 229700
+              },
+              {
+                "word": "her.",
+                "startMs": 229700,
+                "endMs": 229920
+              }
+            ]
+          },
+          {
+            "startMs": 230620,
+            "endMs": 232620,
+            "text": "Down below were the tops of the other trees.",
+            "words": [
+              {
+                "word": "Down",
+                "startMs": 230620,
+                "endMs": 230780
+              },
+              {
+                "word": "below",
+                "startMs": 230780,
+                "endMs": 231160
+              },
+              {
+                "word": "were",
+                "startMs": 231160,
+                "endMs": 231420
+              },
+              {
+                "word": "the",
+                "startMs": 231420,
+                "endMs": 231540
+              },
+              {
+                "word": "tops",
+                "startMs": 231540,
+                "endMs": 231780
+              },
+              {
+                "word": "of",
+                "startMs": 231780,
+                "endMs": 232020
+              },
+              {
+                "word": "the",
+                "startMs": 232020,
+                "endMs": 232120
+              },
+              {
+                "word": "other",
+                "startMs": 232120,
+                "endMs": 232300
+              },
+              {
+                "word": "trees.",
+                "startMs": 232300,
+                "endMs": 232620
+              }
+            ]
+          },
+          {
+            "startMs": 233380,
+            "endMs": 235520,
+            "text": "In the distance he saw the Frog Creek library.",
+            "words": [
+              {
+                "word": "In",
+                "startMs": 233380,
+                "endMs": 233560
+              },
+              {
+                "word": "the",
+                "startMs": 233560,
+                "endMs": 233680
+              },
+              {
+                "word": "distance",
+                "startMs": 233680,
+                "endMs": 234020
+              },
+              {
+                "word": "he",
+                "startMs": 234020,
+                "endMs": 234340
+              },
+              {
+                "word": "saw",
+                "startMs": 234340,
+                "endMs": 234500
+              },
+              {
+                "word": "the",
+                "startMs": 234500,
+                "endMs": 234640
+              },
+              {
+                "word": "Frog",
+                "startMs": 234640,
+                "endMs": 234840
+              },
+              {
+                "word": "Creek",
+                "startMs": 234840,
+                "endMs": 235160
+              },
+              {
+                "word": "library.",
+                "startMs": 235160,
+                "endMs": 235520
+              }
+            ]
+          },
+          {
+            "startMs": 235520,
+            "endMs": 237740,
+            "text": "The elementary school.",
+            "words": [
+              {
+                "word": "The",
+                "startMs": 235520,
+                "endMs": 236820
+              },
+              {
+                "word": "elementary",
+                "startMs": 236820,
+                "endMs": 237120
+              },
+              {
+                "word": "school.",
+                "startMs": 237120,
+                "endMs": 237740
+              }
+            ]
+          },
+          {
+            "startMs": 238440,
+            "endMs": 238960,
+            "text": "The park.",
+            "words": [
+              {
+                "word": "The",
+                "startMs": 238440,
+                "endMs": 238660
+              },
+              {
+                "word": "park.",
+                "startMs": 238660,
+                "endMs": 238960
+              }
+            ]
+          },
+          {
+            "startMs": 240000,
+            "endMs": 241760,
+            "text": "Annie pointed in the other direction.",
+            "words": [
+              {
+                "word": "Annie",
+                "startMs": 240000,
+                "endMs": 240460
+              },
+              {
+                "word": "pointed",
+                "startMs": 240460,
+                "endMs": 240820
+              },
+              {
+                "word": "in",
+                "startMs": 240820,
+                "endMs": 241120
+              },
+              {
+                "word": "the",
+                "startMs": 241120,
+                "endMs": 241220
+              },
+              {
+                "word": "other",
+                "startMs": 241220,
+                "endMs": 241400
+              },
+              {
+                "word": "direction.",
+                "startMs": 241400,
+                "endMs": 241760
+              }
+            ]
+          },
+          {
+            "startMs": 242560,
+            "endMs": 244840,
+            "text": "“There’s our house,” she said.",
+            "words": [
+              {
+                "word": "“There’s",
+                "startMs": 242560,
+                "endMs": 243140
+              },
+              {
+                "word": "our",
+                "startMs": 243140,
+                "endMs": 243240
+              },
+              {
+                "word": "house,”",
+                "startMs": 243240,
+                "endMs": 243640
+              },
+              {
+                "word": "she",
+                "startMs": 244180,
+                "endMs": 244500
+              },
+              {
+                "word": "said.",
+                "startMs": 244500,
+                "endMs": 244840
+              }
+            ]
+          },
+          {
+            "startMs": 245620,
+            "endMs": 246360,
+            "text": "Sure enough.",
+            "words": [
+              {
+                "word": "Sure",
+                "startMs": 245620,
+                "endMs": 246080
+              },
+              {
+                "word": "enough.",
+                "startMs": 246080,
+                "endMs": 246360
+              }
+            ]
+          },
+          {
+            "startMs": 246800,
+            "endMs": 249460,
+            "text": "There was their white wooden house with the green porch.",
+            "words": [
+              {
+                "word": "There",
+                "startMs": 246800,
+                "endMs": 247100
+              },
+              {
+                "word": "was",
+                "startMs": 247100,
+                "endMs": 247260
+              },
+              {
+                "word": "their",
+                "startMs": 247260,
+                "endMs": 247460
+              },
+              {
+                "word": "white",
+                "startMs": 247460,
+                "endMs": 247740
+              },
+              {
+                "word": "wooden",
+                "startMs": 247740,
+                "endMs": 248020
+              },
+              {
+                "word": "house",
+                "startMs": 248020,
+                "endMs": 248400
+              },
+              {
+                "word": "with",
+                "startMs": 248400,
+                "endMs": 248680
+              },
+              {
+                "word": "the",
+                "startMs": 248680,
+                "endMs": 248800
+              },
+              {
+                "word": "green",
+                "startMs": 248800,
+                "endMs": 249020
+              },
+              {
+                "word": "porch.",
+                "startMs": 249020,
+                "endMs": 249460
+              }
+            ]
+          },
+          {
+            "startMs": 250260,
+            "endMs": 252880,
+            "text": "Next door was their neighbor’s black dog, Henry.",
+            "words": [
+              {
+                "word": "Next",
+                "startMs": 250260,
+                "endMs": 250560
+              },
+              {
+                "word": "door",
+                "startMs": 250560,
+                "endMs": 250920
+              },
+              {
+                "word": "was",
+                "startMs": 250920,
+                "endMs": 251140
+              },
+              {
+                "word": "their",
+                "startMs": 251140,
+                "endMs": 251320
+              },
+              {
+                "word": "neighbor’s",
+                "startMs": 251320,
+                "endMs": 251840
+              },
+              {
+                "word": "black",
+                "startMs": 251840,
+                "endMs": 252060
+              },
+              {
+                "word": "dog,",
+                "startMs": 252060,
+                "endMs": 252480
+              },
+              {
+                "word": "Henry.",
+                "startMs": 252480,
+                "endMs": 252880
+              }
+            ]
+          },
+          {
+            "startMs": 253540,
+            "endMs": 254840,
+            "text": "He looked very tiny.",
+            "words": [
+              {
+                "word": "He",
+                "startMs": 253540,
+                "endMs": 253900
+              },
+              {
+                "word": "looked",
+                "startMs": 253900,
+                "endMs": 254060
+              },
+              {
+                "word": "very",
+                "startMs": 254060,
+                "endMs": 254360
+              },
+              {
+                "word": "tiny.",
+                "startMs": 254360,
+                "endMs": 254840
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

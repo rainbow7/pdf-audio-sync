@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PDF 绘本音画同步 Demo · Magic Tree House #1</title>
+<style>
+  :root {
+    --bg: #111318;
+    --panel: #1a1e26;
+    --panel-border: rgba(255,255,255,0.09);
+    --text: #eef1f7;
+    --muted: #98a2b3;
+    --accent: #f5b942;
+    --accent-soft: rgba(245, 185, 66, 0.22);
+    --sent-bg: rgba(245, 185, 66, 0.24);
+    --word-bg: rgba(245, 185, 66, 0.58);
+    --word-ring: #f5b942;
+    --danger: #f06565;
+    --ok: #3cc68a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    overflow: hidden;
+  }
+  .app {
+    display: flex; flex-direction: column; height: 100vh;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; gap: 12px; flex-wrap: wrap;
+    background: var(--panel); border-bottom: 1px solid var(--panel-border);
+  }
+  .title-group { display: flex; align-items: center; gap: 10px; }
+  .badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  }
+  .title { font-size: 15px; font-weight: 600; }
+  .controls-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  button, select {
+    background: #252b36; color: var(--text);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px;
+    cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  }
+  button:hover, select:hover { background: #2f3644; border-color: rgba(255,255,255,0.2); }
+  button.active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+    font-weight: 600;
+  }
+  .notice {
+    background: rgba(245, 185, 66, 0.1);
+    border-bottom: 1px solid rgba(245, 185, 66, 0.25);
+    color: #f6d58a; font-size: 12px; padding: 6px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .notice code {
+    background: rgba(0,0,0,0.28); padding: 1px 6px; border-radius: 4px; color: #fff;
+  }
+  main {
+    flex: 1; display: flex; overflow: hidden; position: relative;
+  }
+  .stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 18px; overflow: auto; gap: 18px;
+  }
+  .page-wrap {
+    position: relative;
+    height: min(100%, 760px);
+    aspect-ratio: 419.5 / 595.25;
+    background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+    flex-shrink: 0;
+  }
+  .page-wrap img {
+    width: 100%; height: 100%; display: block; user-select: none; pointer-events: none;
+  }
+  .overlay {
+    position: absolute; inset: 0;
+  }
+  .sent-box {
+    position: absolute;
+    background: var(--sent-bg);
+    border-radius: 4px;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+  }
+  .sent-hit {
+    position: absolute;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.12s ease, box-shadow 0.12s ease;
+  }
+  .sent-hit:hover {
+    background: rgba(60, 198, 138, 0.18);
+    box-shadow: 0 0 0 1px rgba(60, 198, 138, 0.55);
+  }
+  .point-read-active .word-hit:hover {
+    background: rgba(60, 198, 138, 0.18);
+    box-shadow: 0 0 0 1px rgba(60, 198, 138, 0.55);
+  }
+  button#btn-point.active {
+    background: rgba(60, 198, 138, 0.18);
+    border-color: var(--ok);
+    color: var(--ok);
+  }
+  .word-hit {
+    position: absolute;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.08s ease, box-shadow 0.08s ease, transform 0.12s ease;
+  }
+  .word-hit:hover {
+    background: rgba(100, 175, 255, 0.2);
+    box-shadow: 0 0 0 1px rgba(100, 175, 255, 0.55);
+  }
+  .word-hit.is-active {
+    background: var(--word-bg);
+    box-shadow: 0 0 0 1.5px var(--word-ring);
+  }
+  .word-hit.is-masked {
+    background: #2b3242;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.22);
+    border-radius: 5px;
+  }
+  .word-hit.is-masked:hover {
+    background: #3a4357;
+  }
+  .page-label {
+    position: absolute; top: 8px; right: 10px;
+    background: rgba(17,19,24,0.68); color: #fff;
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    pointer-events: none;
+  }
+  aside.side-panel {
+    width: 340px; max-width: 42vw;
+    background: var(--panel); border-left: 1px solid var(--panel-border);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  aside.side-panel.hidden { display: none; }
+  .side-tabs {
+    display: flex; border-bottom: 1px solid var(--panel-border);
+  }
+  .side-tab {
+    flex: 1; padding: 10px; text-align: center; font-size: 12px;
+    background: transparent; border: none; border-radius: 0; color: var(--muted);
+  }
+  .side-tab.active {
+    color: var(--accent); border-bottom: 2px solid var(--accent); font-weight: 600;
+  }
+  .side-body {
+    flex: 1; overflow-y: auto; padding: 12px; font-size: 12px;
+  }
+  .sent-item {
+    padding: 8px 10px; border-radius: 8px; margin-bottom: 6px;
+    border: 1px solid transparent; background: rgba(255,255,255,0.03);
+    cursor: pointer; line-height: 1.45;
+  }
+  .sent-item:hover { background: rgba(255,255,255,0.06); }
+  .sent-item.active { border-color: var(--accent); background: var(--accent-soft); }
+  .sent-meta {
+    display: flex; justify-content: space-between; color: var(--muted);
+    font-size: 11px; margin-bottom: 3px; font-variant-numeric: tabular-nums;
+  }
+  .sent-meta .tap-btn {
+    padding: 1px 6px; font-size: 10px; border-radius: 4px;
+  }
+  pre.json-view {
+    margin: 0; white-space: pre-wrap; word-break: break-all;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; color: #c7d2e5; line-height: 1.45;
+  }
+  footer.player {
+    background: var(--panel); border-top: 1px solid var(--panel-border);
+    padding: 10px 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .progress-row {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .progress-row input[type="range"] {
+    flex: 1; accent-color: var(--accent); cursor: pointer;
+  }
+  .player-controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .btn-group { display: flex; align-items: center; gap: 8px; }
+  .play-btn {
+    background: var(--accent); color: #16181d; border: none; font-weight: 700;
+    padding: 7px 16px; border-radius: 999px; font-size: 13px;
+  }
+  .play-btn:hover { background: #ffc85a; }
+  .lookup-card {
+    position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%);
+    background: #1f2430; border: 1px solid rgba(245,185,66,0.45);
+    border-radius: 12px; padding: 14px 18px; min-width: 280px; max-width: 90vw;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6); z-index: 50;
+    display: none;
+  }
+  .lookup-card.show { display: block; }
+  .lookup-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .lookup-word { font-size: 20px; font-weight: 700; color: var(--accent); }
+  .lookup-sub { font-size: 12px; color: var(--muted); }
+  .lookup-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+  .cal-bar {
+    display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted);
+  }
+  .cal-bar strong { color: var(--text); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title-group">
+      <span class="title">Magic Tree House #1 · Dinosaurs Before Dark</span>
+      <span class="badge" id="header-badge">.sync.json v2</span>
+    </div>
+    <div class="controls-row">
+      <button id="btn-dual" title="切换单页/双页视图">单页视图</button>
+      <button id="btn-sent" class="active">句级高亮</button>
+      <button id="btn-word" class="active">词级高亮</button>
+      <button id="btn-point" title="点击页面任意句子播放该句原声，播完自动暂停">屏幕点读</button>
+      <button id="btn-blind">盲听遮字</button>
+      <button id="btn-reveal-all" style="display:none;">显示本页文字</button>
+      <button id="btn-panel" class="active">时间轴 / JSON</button>
+      <button id="btn-export">导出 .sync.json</button>
+    </div>
+  </header>
+
+  <div class="notice">
+    <span id="notice-text">已加载 <strong>faster-whisper base.en 词级对齐时间轴</strong>。开启「屏幕点读」可点击任意句子播完自动暂停；也可用右侧「打点」或按 <code>M</code> 键微调后导出 <code>.sync.json</code>。</span>
+    <span class="cal-bar">
+      全局偏移：
+      <button id="off-minus">-0.5s</button>
+      <strong id="off-val">0.0s</strong>
+      <button id="off-plus">+0.5s</button>
+    </span>
+  </div>
+
+  <main>
+    <section class="stage" id="stage"></section>
+
+    <aside class="side-panel" id="side-panel">
+      <div class="side-tabs">
+        <button class="side-tab active" data-tab="sentences">句子时间轴 (可打点校准)</button>
+        <button class="side-tab" data-tab="json">.sync.json v2</button>
+      </div>
+      <div class="side-body" id="side-body"></div>
+    </aside>
+  </main>
+
+  <footer class="player">
+    <div class="progress-row">
+      <span id="time-cur">00:00.0</span>
+      <input type="range" id="seek-bar" min="0" max="2461.6" step="0.05" value="41.9" />
+      <span id="time-dur">41:01.6</span>
+    </div>
+    <div class="player-controls">
+      <div class="btn-group">
+        <button id="btn-prev-page">上一页</button>
+        <select id="page-sel" title="跳转页面"></select>
+        <button id="btn-jump-p5">跳到正文起点</button>
+        <button id="btn-play" class="play-btn">▶ 播放</button>
+        <button id="btn-next-page">下一页</button>
+      </div>
+      <div class="btn-group">
+        <span style="font-size:12px;color:var(--muted);" id="status-text">当前页: p5 · 就绪</span>
+        <select id="rate-sel" title="倍速">
+          <option value="0.5">0.5x</option>
+          <option value="0.8">0.8x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.2">1.2x</option>
+          <option value="1.5">1.5x</option>
+          <option value="2">2.0x</option>
+        </select>
+        <button id="btn-mark" title="快捷键 M">打点当前句 (M)</button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="lookup-card" id="lookup-card">
+  <div class="lookup-head">
+    <div>
+      <div class="lookup-word" id="lookup-word">word</div>
+      <div class="lookup-sub" id="lookup-sub">点击发音试听（自动暂停/关闭自动续播）</div>
+    </div>
+    <button id="lookup-close">✕</button>
+  </div>
+  <div class="lookup-actions">
+    <button id="speak-uk">🔊 英音 (UK)</button>
+    <button id="speak-us">🔊 美音 (US)</button>
+    <button id="jump-word">从该词播</button>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata" src="../Resources/Magic Tree House - 01 Dinosaurs Before Dark.mp3"></audio>
+<script src="demo_data.js?v=4"></script>
+<script>
+(() => {
+  const pagesMeta = window.DEMO_PAGES;
+  const syncData = structuredClone(window.INITIAL_SYNC);
+  const pageMap = new Map(pagesMeta.map(p => [p.index, p]));
+  const firstPageIdx = pagesMeta.length ? pagesMeta[0].index : 5;
+  const lastPageIdx = pagesMeta.length ? pagesMeta[pagesMeta.length - 1].index : 5;
+  const pageRangeLabel = `p${firstPageIdx}–p${lastPageIdx}`;
+
+  document.getElementById('header-badge').textContent = `.sync.json v2 · ${pageRangeLabel} (${pagesMeta.length}页)`;
+  document.getElementById('notice-text').innerHTML =
+    `已加载 <strong>faster-whisper base.en 词级对齐时间轴</strong>（${pageRangeLabel} 共 ${pagesMeta.length} 页）。开启「屏幕点读」可点击任意句子播完自动暂停；也可用右侧「打点」或按 <code>M</code> 键微调后导出 <code>.sync.json</code>。`;
+
+  const pageSel = document.getElementById('page-sel');
+  pagesMeta.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.index;
+    opt.textContent = `p${p.index}`;
+    pageSel.appendChild(opt);
+  });
+
+  const state = {
+    curPageIdx: firstPageIdx,
+    dual: false,
+    showSent: true,
+    showWord: true,
+    pointRead: false,
+    pointReadStopMs: null,
+    pointReadTarget: null, // { pageIndex, sentIdx }
+    blind: false,
+    revealedWords: new Set(), // key: "pIndex:wordIdx"
+    showPanel: true,
+    sideTab: 'sentences',
+    offsetMs: 0,
+    isScrubbing: false,
+    activePage: null,
+    activeSentIdx: -1,
+    activeWordIdx: -1,
+    wasPlayingBeforeLookup: false,
+    lookupTarget: null,
+    nextMarkIdx: 0, // linear index across all sentences for tap calibration
+  };
+
+  const audio = document.getElementById('audio');
+  const stage = document.getElementById('stage');
+  const sidePanel = document.getElementById('side-panel');
+  const sideBody = document.getElementById('side-body');
+  const seekBar = document.getElementById('seek-bar');
+  const timeCur = document.getElementById('time-cur');
+  const timeDur = document.getElementById('time-dur');
+  const btnPlay = document.getElementById('btn-play');
+  const statusText = document.getElementById('status-text');
+  const offVal = document.getElementById('off-val');
+  const lookupCard = document.getElementById('lookup-card');
+
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) sec = 0;
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    const d = Math.floor((sec - Math.floor(sec)) * 10);
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${d}`;
+  };
+
+  const getAllSyncSentences = () => {
+    const list = [];
+    for (const p of syncData.sync.pages) {
+      p.sentences.forEach((s, si) => list.push({ page: p, sent: s, si }));
+    }
+    return list;
+  };
+
+  function binarySearchRange(arr, posMs) {
+    let lo = 0, hi = arr.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const item = arr[mid];
+      if (posMs < item.startMs) hi = mid - 1;
+      else if (posMs > item.endMs) lo = mid + 1;
+      else return mid;
+    }
+    return -1;
+  }
+
+  function findNearestActive(arr, posMs, graceMs = 900) {
+    const exact = binarySearchRange(arr, posMs);
+    if (exact >= 0) return exact;
+    for (let i = arr.length - 1; i >= 0; i--) {
+      if (posMs >= arr[i].endMs && posMs - arr[i].endMs <= graceMs) return i;
+    }
+    return -1;
+  }
+
+  function locateSync(posMs) {
+    const pages = syncData.sync.pages;
+    const pi = binarySearchRange(pages, posMs);
+    if (pi < 0) return { pageIndex: null, sentIdx: -1, wordIdx: -1 };
+    const p = pages[pi];
+    const si = p.sentences ? findNearestActive(p.sentences, posMs, 1200) : -1;
+    let wi = -1;
+    if (si >= 0 && p.sentences[si].words) {
+      wi = findNearestActive(p.sentences[si].words, posMs, 350);
+    }
+    return { pageIndex: p.index, sentIdx: si, wordIdx: wi };
+  }
+
+  function visiblePageIndices() {
+    if (!state.dual) return [state.curPageIdx];
+    const all = pagesMeta.map(p => p.index);
+    const i = all.indexOf(state.curPageIdx);
+    const pairStart = Math.max(0, Math.min(i, all.length - 2));
+    return all.slice(pairStart, pairStart + 2);
+  }
+
+  function playSingleSentence(pIndex, sentIdx) {
+    const sp = syncData.sync.pages.find(p => p.index === pIndex);
+    if (!sp || !sp.sentences[sentIdx]) return;
+    const sent = sp.sentences[sentIdx];
+    const startSec = Math.max(0, (sent.startMs + state.offsetMs) / 1000);
+    // Small cushion (+60ms) so the final consonant finishes cleanly
+    state.pointReadStopMs = sent.endMs + state.offsetMs + 60;
+    state.pointReadTarget = { pageIndex: pIndex, sentIdx };
+    state.curPageIdx = pIndex;
+    state.activePage = pIndex;
+    state.activeSentIdx = sentIdx;
+    state.activeWordIdx = 0;
+    if (audio.paused) {
+      audio.currentTime = startSec;
+      audio.play().catch(() => {});
+    } else {
+      audio.currentTime = startSec;
+    }
+    renderStage();
+  }
+
+  function clearPointReadStop() {
+    state.pointReadStopMs = null;
+    state.pointReadTarget = null;
+  }
+
+  function renderStage() {
+    stage.classList.toggle('point-read-active', state.pointRead);
+    pageSel.value = state.curPageIdx;
+    const vis = visiblePageIndices();
+    stage.innerHTML = '';
+    for (const pIndex of vis) {
+      const meta = pageMap.get(pIndex);
+      if (!meta) continue;
+      const wrap = document.createElement('div');
+      wrap.className = 'page-wrap';
+      wrap.dataset.pageIndex = pIndex;
+
+      const img = document.createElement('img');
+      img.src = meta.image;
+      img.alt = `Page ${pIndex}`;
+      wrap.appendChild(img);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'overlay';
+      wrap.appendChild(overlay);
+
+      // Build word -> sentence index lookup for quick point-read taps
+      const wordToSent = new Map();
+      meta.sentences.forEach((s, si) => {
+        s.wordIndices.forEach(wi => wordToSent.set(wi, si));
+      });
+
+      // Draw active sentence highlight rects (merged per line)
+      if (state.showSent && !state.blind && state.activePage === pIndex && state.activeSentIdx >= 0) {
+        const sentMeta = meta.sentences[state.activeSentIdx];
+        if (sentMeta) {
+          const lines = groupLineRects(sentMeta.wordIndices.map(idx => meta.words[idx].rect));
+          for (const r of lines) {
+            const box = document.createElement('div');
+            box.className = 'sent-box';
+            box.style.left = `${(r[0] - 0.005) * 100}%`;
+            box.style.top = `${(r[1] - 0.002) * 100}%`;
+            box.style.width = `${(r[2] + 0.01) * 100}%`;
+            box.style.height = `${(r[3] + 0.004) * 100}%`;
+            overlay.appendChild(box);
+          }
+        }
+      }
+
+      // In point-read mode (non-blind), render merged sentence hitboxes so gaps between words are clickable
+      if (state.pointRead && !state.blind) {
+        meta.sentences.forEach((sentMeta, si) => {
+          const lines = groupLineRects(sentMeta.wordIndices.map(idx => meta.words[idx].rect));
+          for (const r of lines) {
+            const hit = document.createElement('div');
+            hit.className = 'sent-hit';
+            hit.style.left = `${(r[0] - 0.006) * 100}%`;
+            hit.style.top = `${(r[1] - 0.003) * 100}%`;
+            hit.style.width = `${(r[2] + 0.012) * 100}%`;
+            hit.style.height = `${(r[3] + 0.006) * 100}%`;
+            hit.title = `点读：${sentMeta.text}`;
+            hit.addEventListener('click', (e) => {
+              e.stopPropagation();
+              playSingleSentence(pIndex, si);
+            });
+            overlay.appendChild(hit);
+          }
+        });
+      }
+
+      // Compute active word index inside meta.words
+      let activeGlobalWordIdx = -1;
+      if (state.activePage === pIndex && state.activeSentIdx >= 0 && state.activeWordIdx >= 0) {
+        const sentMeta = meta.sentences[state.activeSentIdx];
+        if (sentMeta && sentMeta.wordIndices[state.activeWordIdx] != null) {
+          activeGlobalWordIdx = sentMeta.wordIndices[state.activeWordIdx];
+        }
+      }
+
+      // Render word hitboxes / highlights / blind masks
+      meta.words.forEach((w, wIdx) => {
+        const el = document.createElement('div');
+        el.className = 'word-hit';
+        el.style.left = `${(w.rect[0] - 0.003) * 100}%`;
+        el.style.top = `${(w.rect[1] - 0.001) * 100}%`;
+        el.style.width = `${(w.rect[2] + 0.006) * 100}%`;
+        el.style.height = `${(w.rect[3] + 0.002) * 100}%`;
+        el.title = state.pointRead ? `点击点读本句` : w.text;
+
+        const key = `${pIndex}:${wIdx}`;
+        const isMasked = state.blind && !state.revealedWords.has(key);
+        if (isMasked) el.classList.add('is-masked');
+        if (!isMasked && state.showWord && wIdx === activeGlobalWordIdx) {
+          el.classList.add('is-active');
+        }
+
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (state.blind && !state.revealedWords.has(key)) {
+            state.revealedWords.add(key);
+            renderStage();
+            return;
+          }
+          if (state.pointRead) {
+            const si = wordToSent.get(wIdx);
+            if (si != null) playSingleSentence(pIndex, si);
+            return;
+          }
+          openLookup(pIndex, wIdx, w.text);
+        });
+        overlay.appendChild(el);
+      });
+
+      const badge = document.createElement('div');
+      badge.className = 'page-label';
+      badge.textContent = `PDF p${pIndex}`;
+      wrap.appendChild(badge);
+      stage.appendChild(wrap);
+    }
+  }
+
+  function groupLineRects(rects) {
+    if (!rects.length) return [];
+    const sorted = [...rects].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+    const lines = [];
+    for (const r of sorted) {
+      const last = lines[lines.length - 1];
+      if (last && Math.abs(r[1] - last[1]) < 0.015) {
+        const x0 = Math.min(last[0], r[0]);
+        const y0 = Math.min(last[1], r[1]);
+        const x1 = Math.max(last[0] + last[2], r[0] + r[2]);
+        const y1 = Math.max(last[1] + last[3], r[1] + r[3]);
+        last[0] = x0; last[1] = y0; last[2] = x1 - x0; last[3] = y1 - y0;
+      } else {
+        lines.push([...r]);
+      }
+    }
+    return lines;
+  }
+
+  function findWordStartMs(pIndex, globalWordIdx) {
+    const meta = pageMap.get(pIndex);
+    const sp = syncData.sync.pages.find(p => p.index === pIndex);
+    if (!meta || !sp) return null;
+    for (let si = 0; si < meta.sentences.length; si++) {
+      const pos = meta.sentences[si].wordIndices.indexOf(globalWordIdx);
+      if (pos >= 0 && sp.sentences[si]?.words?.[pos]) {
+        return sp.sentences[si].words[pos].startMs;
+      }
+    }
+    return null;
+  }
+
+  function openLookup(pIndex, wIdx, rawText) {
+    const clean = rawText.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '') || rawText;
+    if (!lookupCard.classList.contains('show')) {
+      state.wasPlayingBeforeLookup = !audio.paused;
+      if (!audio.paused) audio.pause();
+    }
+    state.lookupTarget = { pIndex, wIdx, clean };
+    document.getElementById('lookup-word').textContent = clean;
+    document.getElementById('lookup-sub').textContent = `来自 PDF p${pIndex}（已自动暂停，关闭后自动续播）`;
+    lookupCard.classList.add('show');
+  }
+
+  function closeLookup() {
+    lookupCard.classList.remove('show');
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (state.wasPlayingBeforeLookup) {
+      state.wasPlayingBeforeLookup = false;
+      audio.play().catch(() => {});
+    }
+  }
+
+  function speak(word, lang) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = lang;
+    u.rate = 0.92;
+    speechSynthesis.speak(u);
+  }
+
+  function renderSidePanel() {
+    if (!state.showPanel) {
+      sidePanel.classList.add('hidden');
+      return;
+    }
+    sidePanel.classList.remove('hidden');
+    if (state.sideTab === 'json') {
+      const pre = document.createElement('pre');
+      pre.className = 'json-view';
+      pre.textContent = JSON.stringify(syncData, null, 2);
+      sideBody.innerHTML = '';
+      sideBody.appendChild(pre);
+      return;
+    }
+
+    const all = getAllSyncSentences();
+    sideBody.innerHTML = '';
+    all.forEach((item, globalIdx) => {
+      const div = document.createElement('div');
+      const isActive = state.activePage === item.page.index && state.activeSentIdx === item.si;
+      div.className = 'sent-item' + (isActive ? ' active' : '');
+
+      const meta = document.createElement('div');
+      meta.className = 'sent-meta';
+      meta.innerHTML = `<span>p${item.page.index} · ${fmt(item.sent.startMs / 1000)} → ${fmt(item.sent.endMs / 1000)}</span>`;
+      const tapBtn = document.createElement('button');
+      tapBtn.className = 'tap-btn';
+      tapBtn.textContent = '打点到此';
+      tapBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        markSentenceStart(globalIdx);
+      });
+      meta.appendChild(tapBtn);
+
+      const text = document.createElement('div');
+      text.textContent = item.sent.text;
+      div.appendChild(meta);
+      div.appendChild(text);
+
+      div.addEventListener('click', () => {
+        state.nextMarkIdx = globalIdx;
+        if (state.pointRead) {
+          playSingleSentence(item.page.index, item.si);
+        } else {
+          clearPointReadStop();
+          audio.currentTime = Math.max(0, (item.sent.startMs + state.offsetMs) / 1000);
+          state.curPageIdx = item.page.index;
+          updateSyncFromAudio();
+        }
+      });
+      sideBody.appendChild(div);
+    });
+  }
+
+  function markSentenceStart(globalIdx) {
+    const all = getAllSyncSentences();
+    if (globalIdx < 0 || globalIdx >= all.length) return;
+    const nowMs = Math.round(audio.currentTime * 1000 - state.offsetMs);
+    const cur = all[globalIdx];
+    const oldStart = cur.sent.startMs;
+    const oldDur = Math.max(300, cur.sent.endMs - cur.sent.startMs);
+
+    // Update previous sentence end
+    if (globalIdx > 0) {
+      const prev = all[globalIdx - 1];
+      prev.sent.endMs = Math.max(prev.sent.startMs + 200, nowMs - 80);
+    }
+
+    // Shift this sentence & rescale/shift its words
+    const delta = nowMs - oldStart;
+    cur.sent.startMs = nowMs;
+    cur.sent.endMs = nowMs + oldDur;
+    if (cur.sent.words) {
+      cur.sent.words.forEach(w => {
+        w.startMs += delta;
+        w.endMs += delta;
+      });
+    }
+
+    // Cascade later sentences gently to keep monotonic order
+    let cursor = cur.sent.endMs + 250;
+    for (let i = globalIdx + 1; i < all.length; i++) {
+      const s = all[i].sent;
+      if (s.startMs < cursor) {
+        const d = cursor - s.startMs;
+        s.startMs += d;
+        s.endMs += d;
+        if (s.words) s.words.forEach(w => { w.startMs += d; w.endMs += d; });
+      }
+      cursor = s.endMs + 250;
+    }
+
+    // Recompute page bounds
+    for (const p of syncData.sync.pages) {
+      if (p.sentences.length) {
+        p.startMs = p.sentences[0].startMs;
+        p.endMs = p.sentences[p.sentences.length - 1].endMs;
+      }
+    }
+
+    state.nextMarkIdx = Math.min(all.length - 1, globalIdx + 1);
+    updateSyncFromAudio();
+    renderSidePanel();
+  }
+
+  function updateSyncFromAudio() {
+    if (!didInitialSeek && (audio.currentTime || 0) === 0 && audio.paused) {
+      return;
+    }
+    const nowAudioMs = audio.currentTime * 1000;
+    if (state.pointReadStopMs != null && !audio.paused && nowAudioMs >= state.pointReadStopMs) {
+      audio.pause();
+      clearPointReadStop();
+    }
+
+    const posMs = nowAudioMs - state.offsetMs;
+    const loc = locateSync(posMs);
+    const changed =
+      loc.pageIndex !== state.activePage ||
+      loc.sentIdx !== state.activeSentIdx ||
+      loc.wordIdx !== state.activeWordIdx;
+
+    if (changed) {
+      const sentChanged =
+        loc.pageIndex !== state.activePage ||
+        loc.sentIdx !== state.activeSentIdx;
+
+      state.activePage = loc.pageIndex;
+      state.activeSentIdx = loc.sentIdx;
+      state.activeWordIdx = loc.wordIdx;
+
+      if (loc.pageIndex && !visiblePageIndices().includes(loc.pageIndex)) {
+        state.curPageIdx = loc.pageIndex;
+      }
+      renderStage();
+      if (state.sideTab === 'sentences') {
+        const items = sideBody.querySelectorAll('.sent-item');
+        const all = getAllSyncSentences();
+        items.forEach((el, idx) => {
+          const m = all[idx];
+          const act = m && m.page.index === loc.pageIndex && m.si === loc.sentIdx;
+          el.classList.toggle('active', !!act);
+          if (act && sentChanged) {
+            el.scrollIntoView({ block: 'nearest' });
+          }
+        });
+      }
+    }
+    const modeTag = state.pointRead ? ' · 点读模式' : '';
+    statusText.textContent = loc.pageIndex
+      ? `当前页: p${loc.pageIndex} · 句 ${loc.sentIdx + 1 || '-'} · 词 ${loc.wordIdx + 1 || '-'}${modeTag}`
+      : `当前页: p${state.curPageIdx} · (音频在 ${pageRangeLabel} 区间外)${modeTag}`;
+  }
+
+  function tick() {
+    if (!state.isScrubbing) {
+      seekBar.value = audio.currentTime || 0;
+      timeCur.textContent = fmt(audio.currentTime || 0);
+    }
+    updateSyncFromAudio();
+    requestAnimationFrame(tick);
+  }
+
+  // Wire controls
+  let didInitialSeek = false;
+  audio.addEventListener('loadedmetadata', () => {
+    seekBar.max = audio.duration || 2461.6;
+    timeDur.textContent = fmt(audio.duration || 2461.6);
+    if (!didInitialSeek) {
+      didInitialSeek = true;
+      const p5 = syncData.sync.pages[0];
+      if (p5) audio.currentTime = p5.startMs / 1000;
+      updateSyncFromAudio();
+    }
+  });
+  audio.addEventListener('play', () => btnPlay.textContent = '⏸ 暂停');
+  audio.addEventListener('pause', () => btnPlay.textContent = '▶ 播放');
+
+  btnPlay.addEventListener('click', () => {
+    clearPointReadStop();
+    if (audio.paused) audio.play().catch(err => alert('无法播放音频，请确认已用本地 HTTP 服务打开或在支持本地音视频的浏览器运行。\n' + err));
+    else audio.pause();
+  });
+
+  seekBar.addEventListener('input', () => {
+    state.isScrubbing = true;
+    timeCur.textContent = fmt(parseFloat(seekBar.value));
+  });
+  seekBar.addEventListener('change', () => {
+    clearPointReadStop();
+    audio.currentTime = parseFloat(seekBar.value);
+    state.isScrubbing = false;
+  });
+
+  pageSel.addEventListener('change', (e) => {
+    clearPointReadStop();
+    state.curPageIdx = parseInt(e.target.value, 10);
+    const sp = syncData.sync.pages.find(p => p.index === state.curPageIdx);
+    if (sp) audio.currentTime = Math.max(0, (sp.startMs + state.offsetMs) / 1000);
+    renderStage();
+  });
+
+  document.getElementById('btn-jump-p5').addEventListener('click', () => {
+    clearPointReadStop();
+    const firstP = syncData.sync.pages[0];
+    if (firstP) {
+      audio.currentTime = Math.max(0, (firstP.startMs + state.offsetMs) / 1000);
+      state.curPageIdx = firstP.index;
+      renderStage();
+    }
+  });
+  document.getElementById('btn-prev-page').addEventListener('click', () => {
+    clearPointReadStop();
+    const all = pagesMeta.map(p => p.index);
+    const i = all.indexOf(state.curPageIdx);
+    if (i > 0) {
+      state.curPageIdx = all[i - 1];
+      const sp = syncData.sync.pages.find(p => p.index === state.curPageIdx);
+      if (sp) audio.currentTime = Math.max(0, (sp.startMs + state.offsetMs) / 1000);
+      renderStage();
+    }
+  });
+  document.getElementById('btn-next-page').addEventListener('click', () => {
+    clearPointReadStop();
+    const all = pagesMeta.map(p => p.index);
+    const i = all.indexOf(state.curPageIdx);
+    if (i < all.length - 1) {
+      state.curPageIdx = all[i + 1];
+      const sp = syncData.sync.pages.find(p => p.index === state.curPageIdx);
+      if (sp) audio.currentTime = Math.max(0, (sp.startMs + state.offsetMs) / 1000);
+      renderStage();
+    }
+  });
+
+  document.getElementById('rate-sel').addEventListener('change', (e) => {
+    audio.playbackRate = parseFloat(e.target.value);
+  });
+
+  document.getElementById('btn-dual').addEventListener('click', (e) => {
+    state.dual = !state.dual;
+    e.target.textContent = state.dual ? '双页视图' : '单页视图';
+    e.target.classList.toggle('active', state.dual);
+    renderStage();
+  });
+  document.getElementById('btn-sent').addEventListener('click', (e) => {
+    state.showSent = !state.showSent;
+    e.target.classList.toggle('active', state.showSent);
+    renderStage();
+  });
+  document.getElementById('btn-word').addEventListener('click', (e) => {
+    state.showWord = !state.showWord;
+    e.target.classList.toggle('active', state.showWord);
+    renderStage();
+  });
+  document.getElementById('btn-point').addEventListener('click', (e) => {
+    state.pointRead = !state.pointRead;
+    clearPointReadStop();
+    e.target.classList.toggle('active', state.pointRead);
+    renderStage();
+  });
+  document.getElementById('btn-blind').addEventListener('click', (e) => {
+    state.blind = !state.blind;
+    state.revealedWords.clear();
+    e.target.classList.toggle('active', state.blind);
+    document.getElementById('btn-reveal-all').style.display = state.blind ? 'inline-block' : 'none';
+    renderStage();
+  });
+  document.getElementById('btn-reveal-all').addEventListener('click', () => {
+    for (const pIndex of visiblePageIndices()) {
+      const meta = pageMap.get(pIndex);
+      meta?.words.forEach((_, idx) => state.revealedWords.add(`${pIndex}:${idx}`));
+    }
+    renderStage();
+  });
+  document.getElementById('btn-panel').addEventListener('click', (e) => {
+    state.showPanel = !state.showPanel;
+    e.target.classList.toggle('active', state.showPanel);
+    renderSidePanel();
+  });
+
+  document.querySelectorAll('.side-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.side-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.sideTab = btn.dataset.tab;
+      renderSidePanel();
+    });
+  });
+
+  document.getElementById('off-minus').addEventListener('click', () => {
+    state.offsetMs -= 500;
+    offVal.textContent = `${(state.offsetMs / 1000).toFixed(1)}s`;
+  });
+  document.getElementById('off-plus').addEventListener('click', () => {
+    state.offsetMs += 500;
+    offVal.textContent = `${(state.offsetMs / 1000).toFixed(1)}s`;
+  });
+
+  document.getElementById('btn-mark').addEventListener('click', () => markSentenceStart(state.nextMarkIdx));
+  document.getElementById('btn-export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(syncData, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Dinosaurs_Before_Dark_${pageRangeLabel}.sync.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById('lookup-close').addEventListener('click', closeLookup);
+  document.getElementById('speak-uk').addEventListener('click', () => state.lookupTarget && speak(state.lookupTarget.clean, 'en-GB'));
+  document.getElementById('speak-us').addEventListener('click', () => state.lookupTarget && speak(state.lookupTarget.clean, 'en-US'));
+  document.getElementById('jump-word').addEventListener('click', () => {
+    if (!state.lookupTarget) return;
+    clearPointReadStop();
+    const ms = findWordStartMs(state.lookupTarget.pIndex, state.lookupTarget.wIdx);
+    if (ms != null) {
+      audio.currentTime = Math.max(0, (ms + state.offsetMs) / 1000);
+      closeLookup();
+      audio.play().catch(() => {});
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+      e.preventDefault();
+      btnPlay.click();
+    } else if (e.key === 'm' || e.key === 'M') {
+      markSentenceStart(state.nextMarkIdx);
+    } else if (e.key === 'Escape' && lookupCard.classList.contains('show')) {
+      closeLookup();
+    }
+  });
+
+  // Init: show first body page sentence 1 word 1 immediately while audio metadata loads
+  state.activePage = firstPageIdx;
+  state.activeSentIdx = 0;
+  state.activeWordIdx = 0;
+  renderStage();
+  renderSidePanel();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
