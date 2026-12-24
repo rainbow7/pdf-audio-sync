@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "book": "Magic Tree House #1 · Dinosaurs Before Dark",
+  "lang": "zh-CN",
+  "_comment": "整句中文翻译协议：key 格式为 '<pageIndex>:<sentIndex>'，与 .sync.json v2 的 pages[].sentences[] 一一对应。桌面生产端批量生成并校对后随书包下发，手机端离线直接读取。",
+  "sentences": {
+    "5:0": "“救命啊！",
+    "5:1": "有怪物！”安妮喊道。",
+    "5:2": "“是啊，才怪呢。”杰克说。",
+    "5:3": "“在宾夕法尼亚州的青蛙溪居然有真怪物。”",
+    "5:4": "“快跑，杰克！”安妮说。",
+    "5:5": "她沿着马路跑了起来。"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "_comment": "本书专属词典补丁（优先级高于通用词典 ecdict_lite.db），用于人名、地名、恐龙名与儿童友好释义。",
+  "jack": {
+    "word": "Jack",
+    "lemma": "Jack",
+    "phonetic": "dʒæk",
+    "pos": "n.",
+    "zh": "杰克（本书男主角，Annie 的哥哥）",
+    "isName": true
+  },
+  "annie": {
+    "word": "Annie",
+    "lemma": "Annie",
+    "phonetic": "ˈæni",
+    "pos": "n.",
+    "zh": "安妮（本书女主角，Jack 的妹妹）",
+    "isName": true
+  },
+  "an-nie": {
+    "word": "An-nie",
+    "lemma": "Annie",
+    "phonetic": "ˈæni",
+    "pos": "n.",
+    "zh": "安妮（拉长音喊“安—妮！”）",
+    "hint": "Annie 的强调/拉长读法",
+    "isName": true
+  },
+  "pteranodon": {
+    "word": "Pteranodon",
+    "lemma": "Pteranodon",
+    "phonetic": "təˈrænədɒn",
+    "pos": "n.",
+    "zh": "无齿翼龙（生活在白垩纪的大型飞翔爬行动物）",
+    "isName": true
+  },
+  "anatosaurus": {
+    "word": "Anatosaurus",
+    "lemma": "Anatosaurus",
+    "phonetic": "əˌnætəˈsɔːrəs",
+    "pos": "n.",
+    "zh": "鸭嘴龙（草食性恐龙，嘴巴扁平像鸭嘴）",
+    "isName": true
+  },
+  "anatosauruses": {
+    "word": "Anatosauruses",
+    "lemma": "Anatosaurus",
+    "phonetic": "əˌnætəˈsɔːrəsɪz",
+    "pos": "n.",
+    "zh": "鸭嘴龙（复数）",
+    "hint": "Anatosaurus 的复数",
+    "isName": true
+  },
+  "frog": {
+    "word": "frog",
+    "lemma": "frog",
+    "phonetic": "frɒɡ",
+    "pos": "n.",
+    "zh": "青蛙（在书里 Frog Creek 是地名“青蛙溪”）"
+  },
+  "creek": {
+    "word": "creek",
+    "lemma": "creek",
+    "phonetic": "kriːk",
+    "pos": "n.",
+    "zh": "小溪；溪流（在书里 Frog Creek 是地名“青蛙溪”）"
+  },
+  "pennsylvania": {
+    "word": "Pennsylvania",
+    "lemma": "Pennsylvania",
+    "phonetic": "ˌpensɪlˈveɪniə",
+    "pos": "n.",
+    "zh": "宾夕法尼亚州（美国东部的一个州）",
+    "isName": true
+  },
+  "ahhh": {
+    "word": "Ahhh",
+    "lemma": "ah",
+    "phonetic": "ɑː",
+    "pos": "int.",
+    "zh": "啊！（拉长音的惊叫声）"
+  },
+  "yay": {
+    "word": "Yay",
+    "lemma": "yay",
+    "phonetic": "jeɪ",
+    "pos": "int.",
+    "zh": "耶！太好了！（欢呼声）"
+  }
+}

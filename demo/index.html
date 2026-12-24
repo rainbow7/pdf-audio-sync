@@ -197,20 +197,148 @@
   }
   .play-btn:hover { background: #ffc85a; }
   .lookup-card {
-    position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%);
-    background: #1f2430; border: 1px solid rgba(245,185,66,0.45);
-    border-radius: 12px; padding: 14px 18px; min-width: 280px; max-width: 90vw;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.6); z-index: 50;
+    position: fixed;
+    top: 0; left: 0;
+    background: #1f2430;
+    border: 1px solid rgba(245,185,66,0.45);
+    border-radius: 12px;
+    padding: 12px 14px;
+    width: min(320px, calc(100vw - 24px));
+    box-shadow: 0 18px 46px rgba(0,0,0,0.62);
+    z-index: 60;
     display: none;
   }
   .lookup-card.show { display: block; }
-  .lookup-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-bottom: 6px;
+  .lookup-card::after {
+    content: "";
+    position: absolute;
+    left: var(--arrow-left, 50%);
+    width: 10px; height: 10px;
+    background: #1f2430;
+    border-right: 1px solid rgba(245,185,66,0.45);
+    border-bottom: 1px solid rgba(245,185,66,0.45);
+    transform: translateX(-50%) rotate(45deg);
+    pointer-events: none;
   }
-  .lookup-word { font-size: 20px; font-weight: 700; color: var(--accent); }
-  .lookup-sub { font-size: 12px; color: var(--muted); }
-  .lookup-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+  .lookup-card[data-placement="top"]::after { bottom: -6px; }
+  .lookup-card[data-placement="bottom"]::after {
+    top: -6px;
+    transform: translateX(-50%) rotate(225deg);
+  }
+  .lookup-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    margin-bottom: 4px;
+  }
+  .lookup-title-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .lookup-word { font-size: 18px; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  .lookup-pos {
+    font-size: 11px; color: #c7d2e5; background: rgba(255,255,255,0.08);
+    padding: 1px 6px; border-radius: 4px; font-weight: 600;
+  }
+  .lookup-src {
+    font-size: 10px; color: var(--ok); border: 1px solid rgba(60,198,138,0.35);
+    padding: 0 5px; border-radius: 999px;
+  }
+  .lookup-head-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .icon-btn {
+    padding: 3px 7px; font-size: 13px; border-radius: 6px; line-height: 1.2;
+  }
+  .icon-btn.starred {
+    color: var(--accent); border-color: var(--accent); background: var(--accent-soft);
+  }
+  .lookup-phonetic-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 12px; color: var(--muted); margin-bottom: 6px;
+  }
+  .lookup-phonetic { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #d0d7e6; }
+  .mini-btn { padding: 2px 7px; font-size: 11px; border-radius: 6px; }
+  .lookup-subwords { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .subword-chip {
+    padding: 2px 8px; font-size: 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--panel-border);
+  }
+  .subword-chip.active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  }
+  .lookup-def-box {
+    border-top: 1px solid var(--panel-border);
+    padding-top: 8px; margin-top: 4px;
+    font-size: 13px; line-height: 1.5; color: var(--text);
+  }
+  .lookup-def-line { margin-bottom: 2px; }
+  .lookup-lemma {
+    margin-top: 4px; font-size: 11px; color: #9ec5fe;
+  }
+  .lookup-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .lookup-actions { display: flex; gap: 6px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+  .lookup-trans-box {
+    margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+    background: rgba(255,255,255,0.045); border: 1px solid var(--panel-border);
+    font-size: 12px; line-height: 1.5; color: #e5e9f2;
+    display: none;
+  }
+  .lookup-trans-box.show { display: block; }
+  .lookup-trans-orig { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .lookup-trans-zh { color: #f6d58a; }
+  .vocab-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .vocab-toolbar .btn-row { display: flex; gap: 6px; }
+  .vocab-item {
+    padding: 9px 10px; border-radius: 8px; margin-bottom: 7px;
+    background: rgba(255,255,255,0.035); border: 1px solid var(--panel-border);
+    line-height: 1.45;
+  }
+  .vocab-item-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 3px;
+  }
+  .vocab-item-word { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .vocab-item-meta { font-size: 11px; color: var(--muted); }
+  .vocab-item-zh { font-size: 12px; color: var(--text); margin-bottom: 4px; }
+  .vocab-item-ctx { font-size: 11px; color: var(--muted); font-style: italic; margin-bottom: 6px; }
+  .vocab-item-actions { display: flex; gap: 6px; }
+  .sent-trans-preview {
+    margin-top: 3px; font-size: 11px; color: #f6d58a; opacity: 0.88;
+  }
+  .sent-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 8px; flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 2;
+    background: var(--panel); padding: 4px 0 8px;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .filter-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+  .pill-btn {
+    padding: 3px 8px; font-size: 11px; border-radius: 999px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--panel-border);
+    color: var(--muted);
+  }
+  .pill-btn.active {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600;
+  }
+  .pill-btn.warn.active {
+    background: rgba(240,101,101,0.18); border-color: var(--danger); color: #ff8f8f;
+  }
+  .sent-item.is-anomaly { border-left: 2.5px solid var(--danger); }
+  .sent-item.is-locked { border-left: 2.5px solid var(--ok); }
+  .sent-badge {
+    font-size: 10px; padding: 0 5px; border-radius: 4px; margin-left: 4px;
+    font-weight: 600;
+  }
+  .sent-badge.warn { background: rgba(240,101,101,0.2); color: #ff8f8f; }
+  .sent-badge.lock { background: rgba(60,198,138,0.18); color: var(--ok); }
+  .sent-nudge-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(255,255,255,0.08);
+    flex-wrap: wrap;
+  }
+  .nudge-group { display: flex; align-items: center; gap: 3px; font-size: 10px; color: var(--muted); }
+  .nudge-btn { padding: 1px 5px; font-size: 10px; border-radius: 4px; }
+  button#btn-save-sync.dirty {
+    background: rgba(60,198,138,0.18); border-color: var(--ok); color: var(--ok); font-weight: 600;
+  }
   .cal-bar {
     display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted);
   }
@@ -232,6 +360,7 @@
       <button id="btn-blind">盲听遮字</button>
       <button id="btn-reveal-all" style="display:none;">显示本页文字</button>
       <button id="btn-panel" class="active">时间轴 / JSON</button>
+      <button id="btn-save-sync" title="直接写回 demo/full.sync.json 与 demo_data.js（自动备份 .bak）">保存写回</button>
       <button id="btn-export">导出 .sync.json</button>
     </div>
   </header>
@@ -251,8 +380,9 @@
 
     <aside class="side-panel" id="side-panel">
       <div class="side-tabs">
-        <button class="side-tab active" data-tab="sentences">句子时间轴 (可打点校准)</button>
-        <button class="side-tab" data-tab="json">.sync.json v2</button>
+        <button class="side-tab active" data-tab="sentences">句子时间轴</button>
+        <button class="side-tab" data-tab="vocab" id="tab-vocab">生词本 (0)</button>
+        <button class="side-tab" data-tab="json">.sync.json</button>
       </div>
       <div class="side-body" id="side-body"></div>
     </aside>
@@ -288,22 +418,40 @@
   </footer>
 </div>
 
-<div class="lookup-card" id="lookup-card">
+<div class="lookup-card" id="lookup-card" data-placement="top" role="dialog" aria-label="单词释义">
   <div class="lookup-head">
-    <div>
-      <div class="lookup-word" id="lookup-word">word</div>
-      <div class="lookup-sub" id="lookup-sub">点击发音试听（自动暂停/关闭自动续播）</div>
+    <div class="lookup-title-row">
+      <span class="lookup-word" id="lookup-word">word</span>
+      <span class="lookup-pos" id="lookup-pos" style="display:none;"></span>
+      <span class="lookup-src" id="lookup-src" style="display:none;"></span>
     </div>
-    <button id="lookup-close">✕</button>
+    <div class="lookup-head-btns">
+      <button class="icon-btn" id="lookup-star" title="收藏到生词本">☆</button>
+      <button class="icon-btn" id="lookup-close" title="关闭 (Esc)">✕</button>
+    </div>
+  </div>
+  <div class="lookup-phonetic-row">
+    <span class="lookup-phonetic" id="lookup-phonetic"></span>
+    <button class="mini-btn" id="speak-uk" title="英音朗读">🔊 UK</button>
+    <button class="mini-btn" id="speak-us" title="美音朗读">🔊 US</button>
+  </div>
+  <div class="lookup-subwords" id="lookup-subwords" style="display:none;"></div>
+  <div class="lookup-def-box">
+    <div id="lookup-defs">正在查询词典…</div>
+    <div class="lookup-lemma" id="lookup-lemma" style="display:none;"></div>
+    <div class="lookup-sub" id="lookup-sub"></div>
   </div>
   <div class="lookup-actions">
-    <button id="speak-uk">🔊 英音 (UK)</button>
-    <button id="speak-us">🔊 美音 (US)</button>
-    <button id="jump-word">从该词播</button>
+    <button class="mini-btn" id="jump-word">▶ 从该词播</button>
+    <button class="mini-btn" id="toggle-sent-trans">译本句 ▾</button>
+  </div>
+  <div class="lookup-trans-box" id="lookup-trans-box">
+    <div class="lookup-trans-orig" id="lookup-trans-orig"></div>
+    <div class="lookup-trans-zh" id="lookup-trans-zh"></div>
   </div>
 </div>
 
-<audio id="audio" preload="metadata" src="../Resources/Magic Tree House - 01 Dinosaurs Before Dark.mp3"></audio>
+<audio id="audio" preload="metadata" src="../Resources/Magic Tree House - 01 Dinosaurs Before Dark.seekable.m4a"></audio>
 <script src="demo_data.js?v=4"></script>
 <script>
 (() => {
@@ -316,7 +464,7 @@
 
   document.getElementById('header-badge').textContent = `.sync.json v2 · ${pageRangeLabel} (${pagesMeta.length}页)`;
   document.getElementById('notice-text').innerHTML =
-    `已加载 <strong>faster-whisper base.en 词级对齐时间轴</strong>（${pageRangeLabel} 共 ${pagesMeta.length} 页）。开启「屏幕点读」可点击任意句子播完自动暂停；也可用右侧「打点」或按 <code>M</code> 键微调后导出 <code>.sync.json</code>。`;
+    `已加载 <strong>${pageRangeLabel}（${pagesMeta.length}页）</strong> · 普通模式<strong>单击单词</strong>查词；「屏幕点读」<strong>单击</strong>播句、<strong>双击单词</strong>查词（请使用 <code>python3 tools/server.py</code> 启动以启用离线词典）。`;
 
   const pageSel = document.getElementById('page-sel');
   pagesMeta.forEach(p => {
@@ -325,6 +473,17 @@
     opt.textContent = `p${p.index}`;
     pageSel.appendChild(opt);
   });
+
+  const VOCAB_KEY = 'childworld_vocab_v1';
+  const loadVocab = () => {
+    try {
+      const raw = localStorage.getItem(VOCAB_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  };
 
   const state = {
     curPageIdx: firstPageIdx,
@@ -345,8 +504,36 @@
     activeWordIdx: -1,
     wasPlayingBeforeLookup: false,
     lookupTarget: null,
+    lookupAnchorEl: null,
+    lookupResult: null,
+    lookupReqId: 0,
+    sentTransOpen: false,
+    vocab: loadVocab(),
+    dictCache: new Map(),
+    translations: {},
+    clickTimer: null,
+    sentFilter: 'all', // 'all' | 'anomaly' | 'locked'
+    syncDirty: false,
     nextMarkIdx: 0, // linear index across all sentences for tap calibration
   };
+
+  const saveVocab = () => {
+    try { localStorage.setItem(VOCAB_KEY, JSON.stringify(state.vocab)); } catch {}
+    const tab = document.getElementById('tab-vocab');
+    if (tab) tab.textContent = `生词本 (${state.vocab.length})`;
+  };
+  saveVocab();
+
+  // Preload optional offline sentence translations bundle
+  fetch('translations.json', { cache: 'no-store' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (d && d.sentences && typeof d.sentences === 'object') {
+        state.translations = d.sentences;
+        if (state.sideTab === 'sentences') renderSidePanel();
+      }
+    })
+    .catch(() => {});
 
   const audio = document.getElementById('audio');
   const stage = document.getElementById('stage');
@@ -526,7 +713,7 @@
         el.style.top = `${(w.rect[1] - 0.001) * 100}%`;
         el.style.width = `${(w.rect[2] + 0.006) * 100}%`;
         el.style.height = `${(w.rect[3] + 0.002) * 100}%`;
-        el.title = state.pointRead ? `点击点读本句` : w.text;
+        el.title = state.pointRead ? `单击点读本句 · 双击查词` : `点击查词：${w.text}`;
 
         const key = `${pIndex}:${wIdx}`;
         const isMasked = state.blind && !state.revealedWords.has(key);
@@ -544,10 +731,27 @@
           }
           if (state.pointRead) {
             const si = wordToSent.get(wIdx);
-            if (si != null) playSingleSentence(pIndex, si);
+            if (state.clickTimer) clearTimeout(state.clickTimer);
+            state.clickTimer = setTimeout(() => {
+              state.clickTimer = null;
+              if (si != null) playSingleSentence(pIndex, si);
+            }, 220);
             return;
           }
-          openLookup(pIndex, wIdx, w.text);
+          openLookup(pIndex, wIdx, w.text, el, wordToSent.get(wIdx));
+        });
+
+        el.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          if (state.clickTimer) {
+            clearTimeout(state.clickTimer);
+            state.clickTimer = null;
+          }
+          if (state.blind && !state.revealedWords.has(key)) {
+            state.revealedWords.add(key);
+            renderStage();
+          }
+          openLookup(pIndex, wIdx, w.text, el, wordToSent.get(wIdx));
         });
         overlay.appendChild(el);
       });
@@ -592,20 +796,220 @@
     return null;
   }
 
-  function openLookup(pIndex, wIdx, rawText) {
-    const clean = rawText.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '') || rawText;
+  function positionLookupBubble(anchorEl) {
+    if (!anchorEl || !lookupCard.classList.contains('show')) return;
+    const rect = anchorEl.getBoundingClientRect();
+    const cardRect = lookupCard.getBoundingClientRect();
+    const pad = 12;
+    const gap = 10;
+
+    let top = rect.top - cardRect.height - gap;
+    let placement = 'top';
+    if (top < pad) {
+      top = rect.bottom + gap;
+      placement = 'bottom';
+    }
+    if (top + cardRect.height > window.innerHeight - pad) {
+      top = Math.max(pad, window.innerHeight - cardRect.height - pad);
+    }
+
+    const anchorCenterX = rect.left + rect.width / 2;
+    let left = anchorCenterX - cardRect.width / 2;
+    left = Math.max(pad, Math.min(left, window.innerWidth - cardRect.width - pad));
+
+    const arrowLeft = Math.max(18, Math.min(cardRect.width - 18, anchorCenterX - left));
+    lookupCard.dataset.placement = placement;
+    lookupCard.style.left = `${Math.round(left)}px`;
+    lookupCard.style.top = `${Math.round(top)}px`;
+    lookupCard.style.setProperty('--arrow-left', `${Math.round(arrowLeft)}px`);
+  }
+
+  function isVocabSaved(key) {
+    if (!key) return false;
+    const norm = key.toLowerCase();
+    return state.vocab.some(item => item.key === norm);
+  }
+
+  function updateStarButton() {
+    const btn = document.getElementById('lookup-star');
+    const key = (state.lookupResult?.lemma || state.lookupResult?.clean || state.lookupTarget?.clean || '').toLowerCase();
+    const saved = isVocabSaved(key);
+    btn.textContent = saved ? '★' : '☆';
+    btn.classList.toggle('starred', saved);
+    btn.title = saved ? '取消收藏' : '收藏到生词本';
+  }
+
+  async function fetchDictEntry(word) {
+    const key = word.trim().toLowerCase();
+    if (!key) return { found: false, clean: '', source: 'none' };
+    if (state.dictCache.has(key)) return state.dictCache.get(key);
+    const resp = await fetch(`/api/dict?word=${encodeURIComponent(word)}`, { cache: 'no-store' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    state.dictCache.set(key, data);
+    return data;
+  }
+
+  function renderLookupContent(data, activeSubWord = null) {
+    state.lookupResult = data;
+    const wordEl = document.getElementById('lookup-word');
+    const posEl = document.getElementById('lookup-pos');
+    const srcEl = document.getElementById('lookup-src');
+    const phonEl = document.getElementById('lookup-phonetic');
+    const defsEl = document.getElementById('lookup-defs');
+    const lemmaEl = document.getElementById('lookup-lemma');
+    const subEl = document.getElementById('lookup-sub');
+
+    const shownWord = data.displayWord || data.clean || state.lookupTarget?.clean || '';
+    wordEl.textContent = shownWord;
+
+    if (data.pos) {
+      posEl.textContent = data.pos;
+      posEl.style.display = 'inline-block';
+    } else {
+      posEl.style.display = 'none';
+    }
+
+    const srcLabels = { dict_patch: '书内补丁', ecdict_lite: '离线词典', contraction: '缩略' };
+    if (data.found && srcLabels[data.source]) {
+      srcEl.textContent = srcLabels[data.source];
+      srcEl.style.display = 'inline-block';
+    } else {
+      srcEl.style.display = 'none';
+    }
+
+    phonEl.textContent = data.phonetic ? `/${data.phonetic.replace(/^\/|\/$/g, '')}/` : '';
+
+    if (data.found) {
+      const lines = (data.zhLines && data.zhLines.length) ? data.zhLines.slice(0, 4) : (data.zh ? [data.zh] : []);
+      defsEl.innerHTML = '';
+      lines.forEach(ln => {
+        const div = document.createElement('div');
+        div.className = 'lookup-def-line';
+        div.textContent = ln;
+        defsEl.appendChild(div);
+      });
+    } else {
+      defsEl.innerHTML = `<div class="lookup-def-line" style="color:var(--muted);">词典暂未收录，可先点击上方发音试听。</div>`;
+    }
+
+    if (data.lemmaHint) {
+      lemmaEl.textContent = `↳ ${data.lemmaHint}`;
+      lemmaEl.style.display = 'block';
+    } else {
+      lemmaEl.style.display = 'none';
+    }
+
+    if (state.lookupTarget) {
+      subEl.textContent = `来自 PDF p${state.lookupTarget.pIndex}`;
+    }
+
+    // Subword chips for dash/hyphen tokens (e.g. there—at)
+    const subWrap = document.getElementById('lookup-subwords');
+    if (activeSubWord || (data.subResults && data.subResults.length > 1)) {
+      const list = activeSubWord ? activeSubWord : data.subResults;
+      subWrap.innerHTML = '';
+      subWrap.style.display = 'flex';
+      list.forEach(sr => {
+        const chip = document.createElement('button');
+        chip.className = 'subword-chip' + (sr.clean === data.clean ? ' active' : '');
+        chip.textContent = sr.clean;
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          renderLookupContent(sr, list);
+          if (state.lookupAnchorEl) positionLookupBubble(state.lookupAnchorEl);
+        });
+        subWrap.appendChild(chip);
+      });
+    } else if (!activeSubWord) {
+      subWrap.style.display = 'none';
+    }
+
+    updateStarButton();
+    if (state.lookupAnchorEl) positionLookupBubble(state.lookupAnchorEl);
+  }
+
+  function renderSentTransBox() {
+    const box = document.getElementById('lookup-trans-box');
+    const origEl = document.getElementById('lookup-trans-orig');
+    const zhEl = document.getElementById('lookup-trans-zh');
+    const btn = document.getElementById('toggle-sent-trans');
+    btn.textContent = state.sentTransOpen ? '收起译文 ▴' : '译本句 ▾';
+    if (!state.sentTransOpen || !state.lookupTarget) {
+      box.classList.remove('show');
+      return;
+    }
+    const { pIndex, sentIdx } = state.lookupTarget;
+    const meta = pageMap.get(pIndex);
+    const sent = (meta && sentIdx != null && meta.sentences[sentIdx]) ? meta.sentences[sentIdx] : null;
+    origEl.textContent = sent ? sent.text : '';
+    const key = `${pIndex}:${sentIdx}`;
+    const tr = state.translations[key];
+    if (tr) {
+      zhEl.textContent = tr;
+      zhEl.style.color = '#f6d58a';
+    } else {
+      zhEl.textContent = '该句尚未预生成中文译文（可在桌面生产端批量写入 demo/translations.json）。';
+      zhEl.style.color = 'var(--muted)';
+    }
+    box.classList.add('show');
+    if (state.lookupAnchorEl) positionLookupBubble(state.lookupAnchorEl);
+  }
+
+  async function openLookup(pIndex, wIdx, rawText, anchorEl = null, sentIdx = null) {
+    const clean = rawText
+      .replace(/[\u2019\u2018]/g, "'")
+      .replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '') || rawText;
     if (!lookupCard.classList.contains('show')) {
       state.wasPlayingBeforeLookup = !audio.paused;
       if (!audio.paused) audio.pause();
     }
-    state.lookupTarget = { pIndex, wIdx, clean };
+    clearPointReadStop();
+
+    if (sentIdx == null) {
+      const meta = pageMap.get(pIndex);
+      if (meta) {
+        sentIdx = meta.sentences.findIndex(s => s.wordIndices.includes(wIdx));
+        if (sentIdx < 0) sentIdx = null;
+      }
+    }
+
+    state.lookupTarget = { pIndex, wIdx, clean, sentIdx };
+    state.lookupAnchorEl = anchorEl;
+    state.lookupResult = null;
+    state.sentTransOpen = false;
+    const reqId = ++state.lookupReqId;
+
     document.getElementById('lookup-word').textContent = clean;
-    document.getElementById('lookup-sub').textContent = `来自 PDF p${pIndex}（已自动暂停，关闭后自动续播）`;
+    document.getElementById('lookup-pos').style.display = 'none';
+    document.getElementById('lookup-src').style.display = 'none';
+    document.getElementById('lookup-phonetic').textContent = '';
+    document.getElementById('lookup-subwords').style.display = 'none';
+    document.getElementById('lookup-lemma').style.display = 'none';
+    document.getElementById('lookup-defs').textContent = '正在查询离线词典…';
+    document.getElementById('lookup-sub').textContent = `来自 PDF p${pIndex}`;
+    renderSentTransBox();
+    updateStarButton();
+
     lookupCard.classList.add('show');
+    positionLookupBubble(anchorEl);
+
+    try {
+      const data = await fetchDictEntry(rawText);
+      if (reqId !== state.lookupReqId) return;
+      renderLookupContent(data);
+    } catch {
+      if (reqId !== state.lookupReqId) return;
+      document.getElementById('lookup-defs').innerHTML =
+        `<div class="lookup-def-line" style="color:#f6d58a;">未检测到本地词典接口，请使用 <code>python3 tools/server.py</code> 启动预览。</div>`;
+      positionLookupBubble(anchorEl);
+    }
   }
 
   function closeLookup() {
+    if (!lookupCard.classList.contains('show')) return;
     lookupCard.classList.remove('show');
+    state.lookupAnchorEl = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
     if (state.wasPlayingBeforeLookup) {
       state.wasPlayingBeforeLookup = false;
@@ -613,13 +1017,215 @@
     }
   }
 
+  function toggleCurrentVocab() {
+    if (!state.lookupTarget) return;
+    const data = state.lookupResult;
+    const word = data?.displayWord || state.lookupTarget.clean;
+    const lemma = data?.lemma || word;
+    const key = lemma.toLowerCase();
+    const idx = state.vocab.findIndex(item => item.key === key);
+    if (idx >= 0) {
+      state.vocab.splice(idx, 1);
+    } else {
+      const meta = pageMap.get(state.lookupTarget.pIndex);
+      const sentText = (meta && state.lookupTarget.sentIdx != null && meta.sentences[state.lookupTarget.sentIdx])
+        ? meta.sentences[state.lookupTarget.sentIdx].text
+        : '';
+      state.vocab.unshift({
+        key,
+        word,
+        lemma,
+        phonetic: data?.phonetic || '',
+        pos: data?.pos || '',
+        zh: (data?.zhLines && data.zhLines.length) ? data.zhLines.slice(0, 2).join('；') : (data?.zh || ''),
+        pageIndex: state.lookupTarget.pIndex,
+        sentIdx: state.lookupTarget.sentIdx,
+        context: sentText,
+        createdAt: new Date().toISOString(),
+      });
+    }
+    saveVocab();
+    updateStarButton();
+    if (state.sideTab === 'vocab') renderSidePanel();
+  }
+
+  function exportVocab(format) {
+    if (!state.vocab.length) return;
+    let content, mime, ext;
+    if (format === 'csv') {
+      const esc = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`;
+      const header = ['word', 'lemma', 'phonetic', 'pos', 'zh', 'page', 'context', 'createdAt'].join(',');
+      const rows = state.vocab.map(v =>
+        [v.word, v.lemma, v.phonetic, v.pos, v.zh, `p${v.pageIndex}`, v.context, v.createdAt].map(esc).join(',')
+      );
+      content = '\uFEFF' + [header, ...rows].join('\n');
+      mime = 'text/csv;charset=utf-8';
+      ext = 'csv';
+    } else {
+      content = JSON.stringify(state.vocab, null, 2);
+      mime = 'application/json;charset=utf-8';
+      ext = 'json';
+    }
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `childworld_vocab_${new Date().toISOString().slice(0, 10)}.${ext}`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  const NOVELTY_VOICES = new Set([
+    'albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles', 'cellos',
+    'deranged', 'fred', 'good news', 'hysterical', 'jester', 'junior',
+    'organ', 'pipe organ', 'princess', 'ralph', 'superstar', 'trinoids',
+    'whisper', 'wobble', 'zarvox', 'eddy', 'flo', 'grandma', 'grandpa',
+    'reed', 'rocko', 'sandy', 'shelley', 'kathy', 'bruce', 'vicki',
+  ]);
+
+  const PREFERRED_VOICES = {
+    'en-US': [
+      'google us english', 'samantha', 'ava', 'allison', 'susan', 'zoe',
+      'nicky', 'aaron', 'alex', 'aria', 'jenny', 'guy', 'microsoft aria',
+    ],
+    'en-GB': [
+      'google uk english female', 'google uk english male', 'daniel',
+      'serena', 'martha', 'arthur', 'oliver', 'kate', 'sonia', 'libby',
+    ],
+  };
+
+  function pickBestVoice(lang) {
+    if (!window.speechSynthesis) return null;
+    const voices = speechSynthesis.getVoices();
+    if (!voices.length) return null;
+
+    const target = lang.toLowerCase();
+    const prefix = target.split('-')[0];
+    const isGood = (v) => !NOVELTY_VOICES.has(v.name.toLowerCase().split(' (')[0].trim());
+
+    const exact = voices.filter(v => v.lang.toLowerCase().replace('_', '-') === target && isGood(v));
+    const prefs = PREFERRED_VOICES[lang] || [];
+    for (const p of prefs) {
+      const hit = exact.find(v => v.name.toLowerCase().includes(p));
+      if (hit) return hit;
+    }
+    const enhanced = exact.find(v => /enhanced|premium|natural|neural/i.test(v.name));
+    if (enhanced) return enhanced;
+    if (exact.length) return exact[0];
+
+    const sameLang = voices.filter(v => v.lang.toLowerCase().startsWith(prefix) && isGood(v));
+    return sameLang[0] || null;
+  }
+
   function speak(word, lang) {
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(word);
     u.lang = lang;
+    const voice = pickBestVoice(lang);
+    if (voice) u.voice = voice;
     u.rate = 0.92;
     speechSynthesis.speak(u);
+  }
+
+  function getSentenceAnomalies(all, idx) {
+    const { sent } = all[idx];
+    const reasons = [];
+    const durMs = Math.max(0, sent.endMs - sent.startMs);
+    const nWords = (sent.words && sent.words.length) ? sent.words.length : sent.text.trim().split(/\s+/).length;
+    if (nWords >= 2 && durMs < 180) reasons.push(`过短(${durMs}ms)`);
+    if (nWords >= 3 && durMs > 0) {
+      const wps = nWords / (durMs / 1000);
+      if (wps > 5.5) reasons.push(`偏快(${wps.toFixed(1)}词/s)`);
+      else if (wps < 1.0) reasons.push(`偏慢(${wps.toFixed(1)}词/s)`);
+    }
+    if (idx > 0) {
+      const gap = sent.startMs - all[idx - 1].sent.endMs;
+      if (gap > 2500) reasons.push(`长停顿(${(gap / 1000).toFixed(1)}s)`);
+    }
+    return reasons;
+  }
+
+  function setSyncDirty(dirty) {
+    state.syncDirty = dirty;
+    const btn = document.getElementById('btn-save-sync');
+    if (!btn) return;
+    btn.classList.toggle('dirty', dirty);
+    btn.textContent = dirty ? '● 保存写回' : '保存写回';
+  }
+
+  function recomputePageBounds() {
+    for (const p of syncData.sync.pages) {
+      if (p.sentences.length) {
+        p.startMs = p.sentences[0].startMs;
+        p.endMs = p.sentences[p.sentences.length - 1].endMs;
+      }
+    }
+  }
+
+  function rescaleSentenceWords(sent, oldStart, oldEnd, newStart, newEnd) {
+    if (!sent.words || !sent.words.length) return;
+    const oldDur = Math.max(1, oldEnd - oldStart);
+    const newDur = Math.max(120, newEnd - newStart);
+    sent.words.forEach(w => {
+      const r0 = (w.startMs - oldStart) / oldDur;
+      const r1 = (w.endMs - oldStart) / oldDur;
+      w.startMs = Math.round(newStart + Math.max(0, Math.min(1, r0)) * newDur);
+      w.endMs = Math.round(newStart + Math.max(0, Math.min(1, r1)) * newDur);
+      if (w.endMs < w.startMs) w.endMs = w.startMs;
+    });
+  }
+
+  function nudgeSentenceBound(globalIdx, field, deltaMs) {
+    const all = getAllSyncSentences();
+    if (globalIdx < 0 || globalIdx >= all.length) return;
+    const cur = all[globalIdx].sent;
+    const oldStart = cur.startMs;
+    const oldEnd = cur.endMs;
+    const prevEnd = globalIdx > 0 ? all[globalIdx - 1].sent.endMs : 0;
+    const nextStart = globalIdx < all.length - 1 ? all[globalIdx + 1].sent.startMs : Number.MAX_SAFE_INTEGER;
+
+    let newStart = oldStart;
+    let newEnd = oldEnd;
+    if (field === 'startMs') {
+      newStart = Math.max(prevEnd, Math.min(oldEnd - 120, oldStart + deltaMs));
+    } else {
+      newEnd = Math.min(nextStart, Math.max(oldStart + 120, oldEnd + deltaMs));
+    }
+    if (newStart === oldStart && newEnd === oldEnd) return;
+
+    cur.startMs = Math.round(newStart);
+    cur.endMs = Math.round(newEnd);
+    cur.locked = true;
+    rescaleSentenceWords(cur, oldStart, oldEnd, cur.startMs, cur.endMs);
+    recomputePageBounds();
+    setSyncDirty(true);
+    updateSyncFromAudio();
+    renderSidePanel();
+  }
+
+  async function saveSyncToDisk() {
+    const btn = document.getElementById('btn-save-sync');
+    const prevText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '保存中…';
+    try {
+      const resp = await fetch('/api/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(syncData),
+      });
+      const res = await resp.json();
+      if (!resp.ok || !res.ok) throw new Error(res.error || `HTTP ${resp.status}`);
+      setSyncDirty(false);
+      btn.textContent = `✓ 已保存`;
+      statusText.textContent = `已写回 full.sync.json（${res.lockedSentences || 0} 句已锁定，备份 ${res.backup}）`;
+      setTimeout(() => { if (!state.syncDirty) btn.textContent = '保存写回'; }, 2000);
+    } catch (err) {
+      btn.textContent = prevText;
+      alert(`保存失败：${err.message}\n请确认服务是用 python3 tools/server.py 启动的，或先用「导出 .sync.json」。`);
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   function renderSidePanel() {
@@ -637,29 +1243,202 @@
       return;
     }
 
+    if (state.sideTab === 'vocab') {
+      sideBody.innerHTML = '';
+      const bar = document.createElement('div');
+      bar.className = 'vocab-toolbar';
+      bar.innerHTML = `<span style="color:var(--muted);">共 <strong>${state.vocab.length}</strong> 个生词</span>`;
+      const row = document.createElement('div');
+      row.className = 'btn-row';
+      const btnJson = document.createElement('button');
+      btnJson.className = 'mini-btn';
+      btnJson.textContent = '导出 JSON';
+      btnJson.onclick = () => exportVocab('json');
+      const btnCsv = document.createElement('button');
+      btnCsv.className = 'mini-btn';
+      btnCsv.textContent = '导出 CSV';
+      btnCsv.onclick = () => exportVocab('csv');
+      const btnClear = document.createElement('button');
+      btnClear.className = 'mini-btn';
+      btnClear.textContent = '清空';
+      btnClear.onclick = () => {
+        if (!state.vocab.length) return;
+        state.vocab = [];
+        saveVocab();
+        updateStarButton();
+        renderSidePanel();
+      };
+      row.append(btnJson, btnCsv, btnClear);
+      bar.appendChild(row);
+      sideBody.appendChild(bar);
+
+      if (!state.vocab.length) {
+        const empty = document.createElement('div');
+        empty.style.cssText = 'color:var(--muted);text-align:center;padding:28px 12px;line-height:1.6;';
+        empty.textContent = '还没有收藏生词。\n点击书页上的单词，在气泡右上角点 ☆ 即可加入生词本。';
+        sideBody.appendChild(empty);
+        return;
+      }
+
+      state.vocab.forEach((v, idx) => {
+        const item = document.createElement('div');
+        item.className = 'vocab-item';
+        item.innerHTML = `
+          <div class="vocab-item-head">
+            <span class="vocab-item-word">${v.word}${v.pos ? ` <span style="font-weight:400;color:var(--muted);font-size:11px;">${v.pos}</span>` : ''}</span>
+            <span class="vocab-item-meta">p${v.pageIndex}${v.phonetic ? ` · /${v.phonetic.replace(/^\/|\/$/g, '')}/` : ''}</span>
+          </div>
+          <div class="vocab-item-zh">${v.zh || '（暂无释义）'}</div>
+          ${v.context ? `<div class="vocab-item-ctx">${v.context}</div>` : ''}
+        `;
+        const actions = document.createElement('div');
+        actions.className = 'vocab-item-actions';
+        const btnSpeak = document.createElement('button');
+        btnSpeak.className = 'mini-btn';
+        btnSpeak.textContent = '🔊 发音';
+        btnSpeak.onclick = () => speak(v.word, 'en-US');
+
+        const btnJump = document.createElement('button');
+        btnJump.className = 'mini-btn';
+        btnJump.textContent = '跳回原句';
+        btnJump.onclick = () => {
+          state.curPageIdx = v.pageIndex;
+          const sp = syncData.sync.pages.find(p => p.index === v.pageIndex);
+          if (sp && v.sentIdx != null && sp.sentences[v.sentIdx]) {
+            clearPointReadStop();
+            audio.currentTime = Math.max(0, (sp.sentences[v.sentIdx].startMs + state.offsetMs) / 1000);
+          }
+          renderStage();
+          updateSyncFromAudio();
+        };
+
+        const btnDel = document.createElement('button');
+        btnDel.className = 'mini-btn';
+        btnDel.textContent = '删除';
+        btnDel.onclick = () => {
+          state.vocab.splice(idx, 1);
+          saveVocab();
+          updateStarButton();
+          renderSidePanel();
+        };
+        actions.append(btnSpeak, btnJump, btnDel);
+        item.appendChild(actions);
+        sideBody.appendChild(item);
+      });
+      return;
+    }
+
     const all = getAllSyncSentences();
+    const anomalyCount = all.reduce((n, _, i) => n + (getSentenceAnomalies(all, i).length ? 1 : 0), 0);
+    const lockedCount = all.reduce((n, it) => n + (it.sent.locked ? 1 : 0), 0);
+
     sideBody.innerHTML = '';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'sent-toolbar';
+    const pills = document.createElement('div');
+    pills.className = 'filter-pills';
+    const filters = [
+      { id: 'all', label: `全部 (${all.length})` },
+      { id: 'anomaly', label: `⚠ 异常 (${anomalyCount})`, cls: 'warn' },
+      { id: 'locked', label: `🔒 已改 (${lockedCount})` },
+    ];
+    filters.forEach(f => {
+      const b = document.createElement('button');
+      b.className = `pill-btn${f.cls ? ' ' + f.cls : ''}${state.sentFilter === f.id ? ' active' : ''}`;
+      b.textContent = f.label;
+      b.onclick = () => {
+        state.sentFilter = f.id;
+        renderSidePanel();
+      };
+      pills.appendChild(b);
+    });
+    toolbar.appendChild(pills);
+    sideBody.appendChild(toolbar);
+
+    let shownCount = 0;
     all.forEach((item, globalIdx) => {
+      const anomalies = getSentenceAnomalies(all, globalIdx);
+      const isLocked = !!item.sent.locked;
+      if (state.sentFilter === 'anomaly' && !anomalies.length) return;
+      if (state.sentFilter === 'locked' && !isLocked) return;
+      shownCount++;
+
       const div = document.createElement('div');
       const isActive = state.activePage === item.page.index && state.activeSentIdx === item.si;
-      div.className = 'sent-item' + (isActive ? ' active' : '');
+      div.className = 'sent-item'
+        + (isActive ? ' active' : '')
+        + (isLocked ? ' is-locked' : (anomalies.length ? ' is-anomaly' : ''));
+      div.dataset.globalIdx = String(globalIdx);
 
       const meta = document.createElement('div');
       meta.className = 'sent-meta';
-      meta.innerHTML = `<span>p${item.page.index} · ${fmt(item.sent.startMs / 1000)} → ${fmt(item.sent.endMs / 1000)}</span>`;
+      const badges = [
+        isLocked ? `<span class="sent-badge lock">🔒</span>` : '',
+        anomalies.length ? `<span class="sent-badge warn" title="${anomalies.join('、')}">⚠ ${anomalies[0]}</span>` : '',
+      ].join('');
+      meta.innerHTML = `<span>p${item.page.index} · ${fmt(item.sent.startMs / 1000)} → ${fmt(item.sent.endMs / 1000)}${badges}</span>`;
+
+      const rightBtns = document.createElement('div');
+      rightBtns.style.cssText = 'display:flex;gap:4px;align-items:center;';
+      const previewBtn = document.createElement('button');
+      previewBtn.className = 'tap-btn';
+      previewBtn.textContent = '▶ 试听';
+      previewBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playSingleSentence(item.page.index, item.si);
+      });
       const tapBtn = document.createElement('button');
       tapBtn.className = 'tap-btn';
-      tapBtn.textContent = '打点到此';
+      tapBtn.textContent = '打点';
+      tapBtn.title = '把本句起点设为当前播放时刻';
       tapBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         markSentenceStart(globalIdx);
       });
-      meta.appendChild(tapBtn);
+      rightBtns.append(previewBtn, tapBtn);
+      meta.appendChild(rightBtns);
 
       const text = document.createElement('div');
       text.textContent = item.sent.text;
       div.appendChild(meta);
       div.appendChild(text);
+
+      const tr = state.translations[`${item.page.index}:${item.si}`];
+      if (tr) {
+        const trEl = document.createElement('div');
+        trEl.className = 'sent-trans-preview';
+        trEl.textContent = tr;
+        div.appendChild(trEl);
+      }
+
+      // Single-sentence safe ±0.1s nudge controls (shown on active, anomalous, or locked items)
+      if (isActive || isLocked || anomalies.length || state.sentFilter !== 'all') {
+        const nudge = document.createElement('div');
+        nudge.className = 'sent-nudge-bar';
+        const makeGroup = (label, field) => {
+          const g = document.createElement('div');
+          g.className = 'nudge-group';
+          g.innerHTML = `<span>${label}</span>`;
+          const minus = document.createElement('button');
+          minus.className = 'nudge-btn';
+          minus.textContent = '-0.1s';
+          minus.addEventListener('click', (e) => {
+            e.stopPropagation();
+            nudgeSentenceBound(globalIdx, field, -100);
+          });
+          const plus = document.createElement('button');
+          plus.className = 'nudge-btn';
+          plus.textContent = '+0.1s';
+          plus.addEventListener('click', (e) => {
+            e.stopPropagation();
+            nudgeSentenceBound(globalIdx, field, 100);
+          });
+          g.append(minus, plus);
+          return g;
+        };
+        nudge.append(makeGroup('起', 'startMs'), makeGroup('止', 'endMs'));
+        div.appendChild(nudge);
+      }
 
       div.addEventListener('click', () => {
         state.nextMarkIdx = globalIdx;
@@ -674,6 +1453,15 @@
       });
       sideBody.appendChild(div);
     });
+
+    if (!shownCount) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'color:var(--muted);text-align:center;padding:28px 12px;';
+      empty.textContent = state.sentFilter === 'anomaly'
+        ? '✓ 未发现语速或停顿异常的句子。'
+        : '当前筛选下没有句子。';
+      sideBody.appendChild(empty);
+    }
   }
 
   function markSentenceStart(globalIdx) {
@@ -715,12 +1503,9 @@
     }
 
     // Recompute page bounds
-    for (const p of syncData.sync.pages) {
-      if (p.sentences.length) {
-        p.startMs = p.sentences[0].startMs;
-        p.endMs = p.sentences[p.sentences.length - 1].endMs;
-      }
-    }
+    recomputePageBounds();
+    cur.sent.locked = true;
+    setSyncDirty(true);
 
     state.nextMarkIdx = Math.min(all.length - 1, globalIdx + 1);
     updateSyncFromAudio();
@@ -760,8 +1545,9 @@
       if (state.sideTab === 'sentences') {
         const items = sideBody.querySelectorAll('.sent-item');
         const all = getAllSyncSentences();
-        items.forEach((el, idx) => {
-          const m = all[idx];
+        items.forEach((el) => {
+          const gIdx = parseInt(el.dataset.globalIdx, 10);
+          const m = all[gIdx];
           const act = m && m.page.index === loc.pageIndex && m.si === loc.sentIdx;
           el.classList.toggle('active', !!act);
           if (act && sentChanged) {
@@ -921,6 +1707,7 @@
   });
 
   document.getElementById('btn-mark').addEventListener('click', () => markSentenceStart(state.nextMarkIdx));
+  document.getElementById('btn-save-sync').addEventListener('click', saveSyncToDisk);
   document.getElementById('btn-export').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(syncData, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -931,16 +1718,56 @@
   });
 
   document.getElementById('lookup-close').addEventListener('click', closeLookup);
-  document.getElementById('speak-uk').addEventListener('click', () => state.lookupTarget && speak(state.lookupTarget.clean, 'en-GB'));
-  document.getElementById('speak-us').addEventListener('click', () => state.lookupTarget && speak(state.lookupTarget.clean, 'en-US'));
+  document.getElementById('lookup-star').addEventListener('click', toggleCurrentVocab);
+  document.getElementById('toggle-sent-trans').addEventListener('click', () => {
+    state.sentTransOpen = !state.sentTransOpen;
+    renderSentTransBox();
+  });
+  document.getElementById('speak-uk').addEventListener('click', () => {
+    const w = state.lookupResult?.clean || state.lookupTarget?.clean;
+    if (w) speak(w, 'en-GB');
+  });
+  document.getElementById('speak-us').addEventListener('click', () => {
+    const w = state.lookupResult?.clean || state.lookupTarget?.clean;
+    if (w) speak(w, 'en-US');
+  });
   document.getElementById('jump-word').addEventListener('click', () => {
     if (!state.lookupTarget) return;
     clearPointReadStop();
     const ms = findWordStartMs(state.lookupTarget.pIndex, state.lookupTarget.wIdx);
     if (ms != null) {
-      audio.currentTime = Math.max(0, (ms + state.offsetMs) / 1000);
+      const targetSec = Math.max(0, (ms + state.offsetMs) / 1000);
+      state.wasPlayingBeforeLookup = false;
       closeLookup();
-      audio.play().catch(() => {});
+      audio.currentTime = targetSec;
+      const onSeeked = () => {
+        audio.removeEventListener('seeked', onSeeked);
+        updateSyncFromAudio();
+        audio.play().catch(() => {});
+      };
+      audio.addEventListener('seeked', onSeeked);
+      // Fallback in case the browser already sits at targetSec and skips 'seeked'
+      setTimeout(() => {
+        audio.removeEventListener('seeked', onSeeked);
+        if (audio.paused) audio.play().catch(() => {});
+      }, 150);
+    }
+  });
+
+  // Dismiss floating bubble on outside click or stage scroll; reposition on resize
+  document.addEventListener('click', (e) => {
+    if (!lookupCard.classList.contains('show')) return;
+    if (lookupCard.contains(e.target)) return;
+    closeLookup();
+  });
+  stage.addEventListener('scroll', () => {
+    if (lookupCard.classList.contains('show') && state.lookupAnchorEl) {
+      positionLookupBubble(state.lookupAnchorEl);
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (lookupCard.classList.contains('show') && state.lookupAnchorEl) {
+      positionLookupBubble(state.lookupAnchorEl);
     }
   });
 
